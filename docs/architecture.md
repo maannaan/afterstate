@@ -70,6 +70,8 @@ sequenceDiagram
 | AFTERSTATE API | `http://127.0.0.1:8090` | Records workflows, verifies evidence and decides recovery. |
 | Provider servers | `127.0.0.1:9081` to `9083` | Hold each provider's signing key and ledger. |
 
+These are the local origins. The public deployment gives each site its own HTTPS origin, serves the API on the console's origin and serves each provider server on its provider's origin. See `docs/deployment.md`.
+
 ## Components
 
 | Path | Contents |

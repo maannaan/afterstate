@@ -40,6 +40,6 @@
 - **No user accounts:** The workflow token is the only credential. The console keeps it in `localStorage`, so clearing browser storage loses access to that trip. Workflows created before migration `004_workflow_access` have no token and cannot be opened.
 - **Open provider server:** Anyone who can reach a provider server can create a simulated booking by sending the provider's `Origin` header, and can read status for identifiers they know. The server assigns booking references and prices from its own catalog.
 - **Truthfulness vs integrity:** A valid signature establishes integrity and possession of the corresponding private key. It does not independently establish that the provider's business claim is truthful.
-- **Rate limits:** Only reconciliation is rate-limited.
+- **Rate limits:** The public deployment limits API, workflow, provider and demo fault requests per client address. Locally, only reconciliation is rate-limited.
 - **SDK provider ledger:** `ProviderServer` serializes writes in one process. If `commit` succeeds and saving the ledger fails, the outcome is unknown, so make `commit` idempotent on `context.idempotencyKey`.
-- **Demo faults:** Fault injection is on for the local demo and must be off or access-controlled in a public deployment.
+- **Demo faults:** Fault injection is on so visitors can try recovery. On the public deployment a fault applies to every visitor of that provider, expires after two minutes and is rate-limited. Set `AFTERSTATE_DEMO_FAULTS=0` to turn it off.

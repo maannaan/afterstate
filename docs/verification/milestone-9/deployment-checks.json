@@ -1,0 +1,226 @@
+{
+  "origins": {
+    "console": "https://afterstate.13-204-176-231.sslip.io",
+    "movego": "https://movego.13-204-176-231.sslip.io",
+    "skyroute": "https://skyroute.13-204-176-231.sslip.io",
+    "coaststay": "https://coaststay.13-204-176-231.sslip.io"
+  },
+  "checkedAt": "2026-12-28T07:46:04.946Z",
+  "results": [
+    {
+      "name": "console-public-files-load",
+      "passed": true,
+      "detail": "6 files"
+    },
+    {
+      "name": "console-page-loads",
+      "passed": true,
+      "detail": "https://afterstate.13-204-176-231.sslip.io/"
+    },
+    {
+      "name": "console-bridge-can-be-framed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "console-worker-csp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "console-hides-private-files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-public-files-load",
+      "passed": true,
+      "detail": "6 files"
+    },
+    {
+      "name": "movego-page-loads",
+      "passed": true,
+      "detail": "https://movego.13-204-176-231.sslip.io/"
+    },
+    {
+      "name": "movego-bridge-can-be-framed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-worker-csp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-hides-private-files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-public-files-load",
+      "passed": true,
+      "detail": "6 files"
+    },
+    {
+      "name": "skyroute-page-loads",
+      "passed": true,
+      "detail": "https://skyroute.13-204-176-231.sslip.io/"
+    },
+    {
+      "name": "skyroute-bridge-can-be-framed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-worker-csp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-hides-private-files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-public-files-load",
+      "passed": true,
+      "detail": "6 files"
+    },
+    {
+      "name": "coaststay-page-loads",
+      "passed": true,
+      "detail": "https://coaststay.13-204-176-231.sslip.io/"
+    },
+    {
+      "name": "coaststay-bridge-can-be-framed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-worker-csp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-hides-private-files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "console-allows-only-the-three-providers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "api-is-healthy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "api-knows-deployed-provider-origins",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "api-requires-workflow-token",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "api-refuses-foreign-cors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-signing-key-is-registered",
+      "passed": true,
+      "detail": "movego-ed25519-6ce733fd48028787"
+    },
+    {
+      "name": "movego-refuses-writes-from-other-origins",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-hides-direct-fault-route",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-signing-key-is-registered",
+      "passed": true,
+      "detail": "skyroute-ed25519-85b978bff482f8c2"
+    },
+    {
+      "name": "skyroute-refuses-writes-from-other-origins",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-hides-direct-fault-route",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-signing-key-is-registered",
+      "passed": true,
+      "detail": "coaststay-ed25519-f3dd1d14069abf0a"
+    },
+    {
+      "name": "coaststay-refuses-writes-from-other-origins",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-hides-direct-fault-route",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movego-partner-check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skyroute-partner-check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coaststay-partner-check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "console-conformance",
+      "passed": true,
+      "detail": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests."
+    },
+    {
+      "name": "movego-conformance",
+      "passed": true,
+      "detail": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests."
+    },
+    {
+      "name": "skyroute-conformance",
+      "passed": true,
+      "detail": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests."
+    },
+    {
+      "name": "coaststay-conformance",
+      "passed": true,
+      "detail": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests."
+    },
+    {
+      "name": "browser-milestone-6",
+      "passed": true,
+      "detail": "Result: PASS (25/25)"
+    },
+    {
+      "name": "browser-milestone-7",
+      "passed": true,
+      "detail": "Result: PASS (15/15)"
+    }
+  ]
+}

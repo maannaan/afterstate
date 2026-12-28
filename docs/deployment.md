@@ -1,5 +1,12 @@
 # Deployment
 
+The live demo runs on an AWS Lightsail VM in Mumbai with Caddy for HTTPS. Its origins are in `deploy/production.env`:
+
+- Console: https://afterstate.13-204-176-231.sslip.io/
+- MoveGo: https://movego.13-204-176-231.sslip.io/
+- SkyRoute: https://skyroute.13-204-176-231.sslip.io/
+- CoastStay: https://coaststay.13-204-176-231.sslip.io/
+
 `deploy/server.mjs` serves the whole demo from one Node.js process. Each site has its own host name, so the four sites stay separate browser origins.
 
 | Host | Serves |
@@ -92,7 +99,7 @@ docker run -p 8080:8080 -v afterstate-data:/data --env-file afterstate.env after
 ## Verify
 
 ```bash
-set -a; . ./afterstate.env; set +a
+set -a; . deploy/production.env; set +a
 pnpm verify:milestone-9
 ```
 

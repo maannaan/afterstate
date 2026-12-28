@@ -6,6 +6,15 @@ When an agent sends a write to another website and the response is lost, nobody 
 
 The demo console discovers three independent simulated providers, SkyRoute Flights, CoastStay Hotels and MoveGo Transport, through the official Cognizant browser runtime. Each provider remains authoritative for its own bookings. The Fastify and SQLite API records commitments, verifies provider-signed receipts and reconciles unknown outcomes. It does not book.
 
+## Live demo
+
+- Console: https://afterstate.13-204-176-231.sslip.io/
+- MoveGo: https://movego.13-204-176-231.sslip.io/
+- SkyRoute: https://skyroute.13-204-176-231.sslip.io/
+- CoastStay: https://coaststay.13-204-176-231.sslip.io/
+
+Follow steps 2 to 6 of the quickstart. `docs/deployment.md` explains how the demo is hosted.
+
 ## Quickstart
 
 You need Node.js 22 or later and pnpm 12.
@@ -57,7 +66,7 @@ Internal amounts use INR minor units.
 
 ## Testing
 
-`pnpm test` runs the full suite and `pnpm test:faults` runs the fault-injection and peer tests. `docs/testing.md` covers browser verification and conformance.
+`pnpm test` runs the full suite and `pnpm test:faults` runs the fault-injection and peer tests. `docs/testing.md` covers browser verification and conformance. GitHub Actions runs these checks on every push to `main` and every pull request.
 
 ## Official runtime
 
@@ -88,11 +97,11 @@ The browser runtime is copied unchanged from `vendor/agentify-website/runtime`, 
 
 ## Scope
 
-This repository contains Milestones 1 to 8.
+This repository contains Milestones 1 to 9.
 
 Remaining limitations:
 
-- Sites are local HTTP. Public HTTPS is a later milestone.
+- Demo faults on the live demo are shared by all visitors and expire after two minutes.
 - Live model execution has not been verified.
 - Commitment-bound bookings live on each provider's server. Other bookings stay in provider browser storage.
 - The SDK is not published to npm.

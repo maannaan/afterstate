@@ -57,6 +57,8 @@ node vendor/conformance/check_site.mjs http://localhost:8080/ --local-site --scr
 
 Repeat for `http://127.0.0.1:8081/`, `8082` and `8083`.
 
+For the public deployment, load `deploy/production.env` and run `pnpm verify:milestone-9`. It checks the live sites, runs conformance without flags and repeats the Milestone 6 and 7 browser checks over HTTPS. GitHub Actions runs the tests and a deployment rehearsal on every push to `main` and every pull request.
+
 ## Manual faults
 
 `pnpm serve` enables demo faults. The console's fault controls and `docs/fault-testing.md` describe each one.

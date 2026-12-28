@@ -1,0 +1,101 @@
+{
+  "mode": "fault-injection-browser",
+  "liveModel": false,
+  "checks": [
+    {
+      "name": "FI-09-declined-consent-contacts-no-peer",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "FI-15-private-context-stays-private",
+      "ok": true,
+      "detail": {
+        "dummyKey": false,
+        "privateMarker": false,
+        "inMessages": false
+      }
+    },
+    {
+      "name": "unlisted-peer-is-refused",
+      "ok": true,
+      "detail": "Policy: evil.example is not in afterstate_console's allowed_peers; refusing to contact it."
+    },
+    {
+      "name": "FI-14-unparseable-network-is-rejected",
+      "ok": true,
+      "detail": {
+        "ran": false,
+        "frames": 0,
+        "text": "Error from tool 'movego_transport': HOCON parse error at line 1:8: expected ':' or '=' after key 'this'"
+      }
+    },
+    {
+      "name": "FI-14-invalid-network-is-rejected",
+      "ok": true,
+      "detail": {
+        "ran": false,
+        "frames": 0,
+        "text": "Error from tool 'movego_transport': Network 'movego_transport' (movego.13-204-176-231.sslip.io) failed validation: Agent 'movego_assistant' references missing t"
+      }
+    },
+    {
+      "name": "foreign-origin-gets-no-bridge-actions",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "workflow-needs-its-access-token",
+      "ok": true,
+      "detail": 403
+    },
+    {
+      "name": "FI-09-console-decline-contacts-no-peer",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "FI-14-console-refuses-foreign-bridge",
+      "ok": true,
+      "detail": "Action assets must belong to their publishing origin."
+    },
+    {
+      "name": "FI-15-console-sends-no-private-context",
+      "ok": true,
+      "detail": {
+        "bridgeMessages": 24
+      }
+    },
+    {
+      "name": "FI-08-reload-mid-write-becomes-unknown",
+      "ok": true,
+      "detail": "MoveGo Transport: outcome unknown. The provider did not answer in time. It may still have completed the request."
+    },
+    {
+      "name": "FI-08-unsaved-result-is-recovered-after-reload",
+      "ok": true,
+      "detail": {
+        "operations": 1,
+        "evidence": 1
+      }
+    },
+    {
+      "name": "late-result-is-reconciled",
+      "ok": true,
+      "detail": [
+        "SUCCEEDED"
+      ]
+    },
+    {
+      "name": "double-click-opens-at-most-one-window",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "no-critical-browser-errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": true
+}

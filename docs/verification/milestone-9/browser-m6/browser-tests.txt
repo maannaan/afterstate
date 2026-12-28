@@ -1,0 +1,53 @@
+AFTERSTATE Milestone 6 console verification (headless Chrome, no model)
+PASS  trip-form-validates-dates
+        "The return date must be after the departure date."
+PASS  no-provider-contact-before-consent
+        {"contacted":0,"frames":0}
+PASS  consent-card-shows-origin-and-network
+        "SkyRoute Flights\nNo consent\nOrigin\nhttps://skyroute.13-204-176-231.sslip.io\nNetwork\nskyroute_flights\nCapabilities\nGet provider state, Quote service, Create booking, Get operation status, Get cancellat"
+PASS  consent-can-be-declined
+        "Declined"
+PASS  a-skyroute-confirmed-on-provider-origin
+        {"origin":"https://skyroute.13-204-176-231.sslip.io","notice":"SkyRoute Flights: booking confirmed (SR-C0001). A receipt signed by the provider matches the accepted terms."}
+PASS  a-coaststay-confirmed-on-provider-origin
+        {"origin":"https://coaststay.13-204-176-231.sslip.io","notice":"CoastStay Hotels: booking confirmed (CS-C0001). A receipt signed by the provider matches the accepted terms."}
+PASS  a-movego-confirmed-on-provider-origin
+        {"origin":"https://movego.13-204-176-231.sslip.io","notice":"MoveGo Transport: booking confirmed (MG-C0001). A receipt signed by the provider matches the accepted terms."}
+PASS  e-duplicate-request-reuses-operation
+        {"dup":"Duplicate request recognised. AFTERSTATE reused operation op_a7bd4dfe-afc2-4a55-9cdf-968c0abe533a and created nothing new.","operations":3}
+PASS  evidence-panel-shows-verified-receipt
+        "Receipt: Confirmed\nClose\n\nVerified Signed by SkyRoute Flights and bound to this exact operation.\n\nProvider\nSkyRoute Flights\nBooking reference\nSR-C0001\nStatus\nCO"
+PASS  a-itinerary-total
+        "Total confirmed cost: ₹25,700 of ₹35,000 budget"
+PASS  json-report-downloads
+        {"itinerary":3,"evidence":3,"events":32}
+PASS  approved-cancellation-refunds
+        {"notice":"SkyRoute Flights: cancellation confirmed (SR-C0001). A receipt signed by the provider matches the accepted terms.","total":1670000}
+PASS  b-replacement-shows-cost-and-origin
+        "BOOK A REPLACEMENT\nMedium risk\n\nMoveGo Transport rejected the original booking. Airport SUV transfer is available instead.\n\nProvider\nMoveGo Transport (https://movego.13-204-176-231.sslip.io)\nAction\nTR-410 · 2027-01-20 · "
+PASS  b-rejecting-recovery-sends-nothing
+        {"rejected":"Proposal rejected. Nothing was sent to the provider.","operations":1}
+PASS  b-approved-replacement-confirmed
+        {"health":"COMPLETED","total":180000}
+PASS  c-unknown-is-explained
+        "MoveGo Transport booking\nUnknown\n\nTR-309 · 2027-01-20 · 2 travellers · ₹1,200 · op_1b0da534-c8b2-4ad8-ba4a-ce8638437dd0\n\nWHAT HAPPENED\n\nThe provider's answer was lost on the way back. The request may have been completed. Reported: The provider response was lost. Do not book again; reconcile this ope"
+PASS  c-unavailable-status-stays-unknown
+        "MoveGo Transport: outcome unknown. The provider's status service could not be reached."
+PASS  c-reconciled-to-one-booking
+        ["SUCCEEDED"]
+PASS  d-contradiction-needs-manual-review
+        "MoveGo Transport booking\nManual review\n\nTR-309 · 2027-01-20 · 2 travellers · ₹1,200 · op_1b0da534-c8b2-4ad8-ba4a-ce8638437dd0\n\nWHAT HAPPENED\n\nThe provider signed two statements that contradict each other.\n\nWHAT IS UNCERTAIN\n\nWhich statement"
+PASS  declining-in-provider-window-is-a-signed-failure
+        "FAILED"
+PASS  closed-provider-window-is-unknown
+        "UNKNOWN"
+PASS  reload-restores-trip-without-consent
+        "CoastStay Hotels\nNo consent\nOrigin\nhttps://coaststay.13-204-176-231.sslip.io\nNet"
+PASS  assistant-sees-current-trip
+        {"workflowId":"wf_7eff90af-b20e-4649-869a-c80a37c67529","destination":"Goa","startDate":"2027-01-20","endDate":"2027-01-23","travellers":2,"budgetMinor":3500000,"confirmedTotalMinor":0,"health":"RECONCILING","operations":[{"providerId":"skyroute","operationType":"create_booking","status":"FAILED","amountMinor":950000},{"providerId":"coaststay","operationType":"create_booking","status":"UNKNOWN","amountMinor":1500000}]}
+PASS  mobile-layout-fits
+        {"trip":0,"providers":0,"execution":0,"recovery":0,"itinerary":0}
+PASS  no-critical-browser-errors
+        []
+
+Result: PASS (25/25)
