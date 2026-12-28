@@ -1,0 +1,38 @@
+{
+  "name": "@afterstate/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recovery and reconciliation SDK for agentic web operations with uncertain outcomes.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/vendor-evidence.mjs && tsc -p tsconfig.json && node scripts/vendor-evidence.mjs --dist",
+    "test": "node scripts/vendor-evidence.mjs && vitest run",
+    "schemas": "node scripts/write-schemas.mjs"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@afterstate/evidence": "workspace:*",
+    "@types/node": "^22.15.30",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

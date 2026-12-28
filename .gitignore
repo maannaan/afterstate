@@ -1,0 +1,25 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.env.*
+coverage
+playwright-report
+test-results
+apps/afterstate-console/dist
+apps/afterstate-api/dist
+apps/afterstate-api/data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+docs/conformance/*.tmp
+
+# Provider signing keys, keyrings and receipt ledgers. Never commit.
+apps/provider-signers/data
+*.pem
+*.key
+*.private.json
+packages/sdk/src/vendor
+deploy/out
+deploy/data

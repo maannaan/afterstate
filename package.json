@@ -1,0 +1,30 @@
+{
+  "name": "afterstate",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "AFTERSTATE: recovery and reconciliation infrastructure for the Open Agentic Web.",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build && node scripts/build-networks.mjs",
+    "test": "pnpm --filter @afterstate/protocol test && pnpm --filter @afterstate/evidence test && pnpm --filter @afterstate/provider-signers test && pnpm --filter @afterstate/sdk test && pnpm --filter @afterstate/api test && pnpm --filter @afterstate/example-minimal-provider test && node --test \"apps/providers/movego-transport/tests/*.test.mjs\" && node --test \"apps/providers/skyroute-flights/tests/*.test.mjs\" && node --test \"apps/providers/coaststay-hotels/tests/*.test.mjs\" && node --test \"apps/afterstate-console/tests/*.test.mjs\" && node --test \"tests/protocol/*.test.mjs\" && node --test \"tests/fault-injection/*.test.mjs\" && node --test \"tests/deploy/*.test.mjs\"",
+    "verify:milestone-3": "node scripts/verify-milestone-3.mjs",
+    "verify:milestone-5": "node scripts/verify-milestone-5.mjs",
+    "verify:milestone-6": "node scripts/verify-milestone-6.mjs",
+    "serve": "node scripts/serve-local.mjs",
+    "check:networks": "node scripts/build-networks.mjs --check",
+    "check:partners": "node scripts/check-partners.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "copy-runtime": "node scripts/copy-runtime.mjs",
+    "test:faults": "pnpm --filter @afterstate/api exec vitest run fault-injection && node --test \"tests/fault-injection/*.test.mjs\"",
+    "verify:milestone-7": "node scripts/verify-milestone-7.mjs",
+    "example": "node scripts/run-example.mjs",
+    "verify:milestone-8": "node scripts/verify-milestone-8.mjs",
+    "start:production": "node deploy/server.mjs",
+    "rehearse:deployment": "node scripts/rehearse-deployment.mjs",
+    "verify:milestone-9": "node scripts/verify-milestone-9.mjs"
+  }
+}
