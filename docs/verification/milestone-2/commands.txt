@@ -1,0 +1,16 @@
+AFTERSTATE Milestone 2 verification commands
+Date: 23 December 2026
+
+pnpm build
+pnpm test
+pnpm --filter @afterstate/api test
+pnpm --filter @afterstate/api migrate
+node scripts/verify-restart.mjs
+pnpm check:networks
+pnpm check:partners
+node scripts/verify-browser.mjs
+diff -rq vendor/agentify-website/runtime apps/afterstate-console/public/runtime
+diff -rq vendor/agentify-website/runtime apps/afterstate-console/dist/runtime
+diff -rq vendor/agentify-website/runtime apps/providers/movego-transport/runtime
+curl http://127.0.0.1:8090/health
+Browser check of http://localhost:8080/ and http://127.0.0.1:8081/

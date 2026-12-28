@@ -1,0 +1,16 @@
+$ vitest run
+
+ RUN  v3.2.7 apps/afterstate-api
+
+ ✓ tests/reliability.test.ts (8 tests) 586ms
+   ✓ reliability and state machine > returns the original operation for a duplicate idempotency key  347ms
+ ✓ tests/persistence.test.ts (4 tests) 389ms
+   ✓ durable persistence > keeps accepted workflow and operation records after API restart  342ms
+ ✓ tests/api.test.ts (5 tests) 273ms
+ ✓ tests/state-machine.test.ts (2 tests) 6ms
+
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+   Start at  18:29:33
+   Duration  5.89s (transform 212ms, setup 0ms, collect 3.02s, tests 1.26s, environment 1ms, prepare 502ms)
+

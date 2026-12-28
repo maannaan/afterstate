@@ -1,0 +1,19 @@
+AFTERSTATE Milestone 1 verification commands
+Date: 23 December 2026
+
+pnpm build
+pnpm test
+node --test "apps/providers/movego-transport/tests/*.test.mjs"
+pnpm check:networks
+pnpm check:partners
+diff -rq vendor/agentify-website/runtime apps/afterstate-console/public/runtime
+diff -rq vendor/agentify-website/runtime apps/afterstate-console/dist/runtime
+diff -rq vendor/agentify-website/runtime apps/providers/movego-transport/runtime
+curl checks against http://localhost:8080 and http://127.0.0.1:8081
+node scripts/verify-browser.mjs
+node vendor/conformance/check_site.mjs http://localhost:8080/ --local-site --scripted-only
+node vendor/conformance/check_site.mjs http://localhost:8080/ --local-site --scripted-only --json
+node vendor/conformance/check_site.mjs http://127.0.0.1:8081/ --local-site --scripted-only
+node vendor/conformance/check_site.mjs http://127.0.0.1:8081/ --local-site --scripted-only --json
+
+Live model execution: not run. No API key was available.

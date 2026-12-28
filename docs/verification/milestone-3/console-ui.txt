@@ -1,0 +1,13 @@
+Console UI check on http://localhost:8080/
+
+- Simulated Goa trip shows FL-102 ₹9,500, HT-205 ₹15,000, TR-309 ₹1,200, total ₹25,700, budget ₹35,000.
+- Independent providers lists SkyRoute, CoastStay and MoveGo with their origins and networks.
+- Durable backend listed MoveGo Transport, SkyRoute Flights and CoastStay Hotels.
+- Recording a demo workflow succeeded and did not create a provider booking.
+- Agents panel listed all three partner networks.
+
+Provider page checks:
+
+- SkyRoute quoted FL-102 at ₹9500 and booked SR-102 CONFIRMED.
+- CoastStay quoted HT-205 at ₹15000 and booked CS-205 CONFIRMED.
+- MoveGo quoted TR-309 at ₹1200. Existing MoveGo booking storage remained on the MoveGo origin.

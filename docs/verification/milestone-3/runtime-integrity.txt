@@ -1,0 +1,8 @@
+Official runtime copies compared with vendor/agentify-website/runtime.
+
+diff -rq reported no differences for:
+- apps/afterstate-console/public/runtime
+- apps/afterstate-console/dist/runtime
+- apps/providers/movego-transport/runtime
+- apps/providers/skyroute-flights/runtime
+- apps/providers/coaststay-hotels/runtime

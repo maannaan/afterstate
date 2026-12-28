@@ -1,0 +1,241 @@
+TAP version 13
+# (node:62686) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: protocol id and action names stay frozen for Milestone 1
+ok 1 - protocol id and action names stay frozen for Milestone 1
+  ---
+  duration_ms: 2.219383
+  ...
+# Subtest: quote and booking requests reject missing fields
+ok 2 - quote and booking requests reject missing fields
+  ---
+  duration_ms: 2.73657
+  ...
+# Subtest: status lookup requires an original identifier
+ok 3 - status lookup requires an original identifier
+  ---
+  duration_ms: 1.230222
+  ...
+# Subtest: flight, hotel and cancellation contracts accept the demo requests
+ok 4 - flight, hotel and cancellation contracts accept the demo requests
+  ---
+  duration_ms: 0.92727
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274.318328
+
+ RUN  v3.2.7 apps/afterstate-api
+
+ ✓ tests/reliability.test.ts (8 tests) 685ms
+   ✓ reliability and state machine > returns the original operation for a duplicate idempotency key  320ms
+ ✓ tests/persistence.test.ts (4 tests) 293ms
+ ✓ tests/api.test.ts (6 tests) 428ms
+ ✓ tests/state-machine.test.ts (2 tests) 7ms
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  18:41:11
+   Duration  6.77s (transform 257ms, setup 0ms, collect 3.55s, tests 1.41s, environment 2ms, prepare 574ms)
+
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts TR-309
+ok 1 - quote refuses an unknown service and accepts TR-309
+  ---
+  duration_ms: 1.486152
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 2 - the same idempotency key returns one booking
+  ---
+  duration_ms: 4.532726
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 3 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.654249
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 4 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.628414
+  ...
+# Subtest: published network and manifest exist after build
+ok 5 - published network and manifest exist after build
+  ---
+  duration_ms: 11.494677
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186.187808
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts FL-102
+ok 1 - quote refuses an unknown service and accepts FL-102
+  ---
+  duration_ms: 3.097023
+  ...
+# Subtest: booking creates a confirmed simulated flight
+ok 2 - booking creates a confirmed simulated flight
+  ---
+  duration_ms: 3.682279
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 3 - the same idempotency key returns one booking
+  ---
+  duration_ms: 0.449051
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 4 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.466675
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 5 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.492964
+  ...
+# Subtest: cancellation quote and cancel stay on this provider
+ok 6 - cancellation quote and cancel stay on this provider
+  ---
+  duration_ms: 0.569685
+  ...
+# Subtest: booking without a traveller name is refused
+ok 7 - booking without a traveller name is refused
+  ---
+  duration_ms: 0.427853
+  ...
+# Subtest: storage key is independent of other providers
+ok 8 - storage key is independent of other providers
+  ---
+  duration_ms: 0.260817
+  ...
+# Subtest: published network and manifest exist after build
+ok 9 - published network and manifest exist after build
+  ---
+  duration_ms: 26.048307
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 198.617208
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts HT-205
+ok 1 - quote refuses an unknown service and accepts HT-205
+  ---
+  duration_ms: 2.392752
+  ...
+# Subtest: booking creates a confirmed simulated stay
+ok 2 - booking creates a confirmed simulated stay
+  ---
+  duration_ms: 3.703895
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 3 - the same idempotency key returns one booking
+  ---
+  duration_ms: 0.381404
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 4 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.444255
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 5 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.464504
+  ...
+# Subtest: cancellation quote and cancel stay on this provider
+ok 6 - cancellation quote and cancel stay on this provider
+  ---
+  duration_ms: 0.461916
+  ...
+# Subtest: booking without a guest name is refused
+ok 7 - booking without a guest name is refused
+  ---
+  duration_ms: 0.314234
+  ...
+# Subtest: storage key is independent of other providers
+ok 8 - storage key is independent of other providers
+  ---
+  duration_ms: 0.24165
+  ...
+# Subtest: published network and manifest exist after build
+ok 9 - published network and manifest exist after build
+  ---
+  duration_ms: 21.930725
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.135803
+TAP version 13
+# Subtest: console manifest lists the three independent provider origins
+ok 1 - console manifest lists the three independent provider origins
+  ---
+  duration_ms: 9.179732
+  ...
+# Subtest: console network calls each provider network URL
+ok 2 - console network calls each provider network URL
+  ---
+  duration_ms: 4.366704
+  ...
+# Subtest: console state lists three providers and the demo trip in minor units
+ok 3 - console state lists three providers and the demo trip in minor units
+  ---
+  duration_ms: 5.481222
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.73086
+TAP version 13
+# Subtest: each provider publishes its own closed manifest and network
+ok 1 - each provider publishes its own closed manifest and network
+  ---
+  duration_ms: 12.978284
+  ...
+# Subtest: console allowed peers match the three provider origins
+ok 2 - console allowed peers match the three provider origins
+  ---
+  duration_ms: 2.467848
+  ...
+# Subtest: console and provider runtimes match the vendored official runtime
+ok 3 - console and provider runtimes match the vendored official runtime
+  ---
+  duration_ms: 110.123293
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278.566975

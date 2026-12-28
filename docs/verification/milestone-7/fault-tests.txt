@@ -1,0 +1,52 @@
+$ pnpm --filter @afterstate/api exec vitest run fault-injection && node --test "tests/fault-injection/*.test.mjs"
+
+ RUN  v3.2.7 apps/afterstate-api
+
+ ✓ ../../tests/fault-injection/fault-injection.test.ts (32 tests) 2688ms
+   ✓ hostile provider responses > treats timeouts, redirects, garbage and oversized bodies as unavailable  314ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  11:42:28
+   Duration  4.19s (transform 349ms, setup 0ms, collect 1.13s, tests 2.69s, environment 0ms, prepare 108ms)
+
+TAP version 13
+# Subtest: the console denies every peer outside its three providers
+ok 1 - the console denies every peer outside its three providers
+  ---
+  duration_ms: 1.904446
+  ...
+# Subtest: providers cannot call each other or the console
+ok 2 - providers cannot call each other or the console
+  ---
+  duration_ms: 0.819735
+  ...
+# Subtest: bridge actions are exposed only to the console origin
+ok 3 - bridge actions are exposed only to the console origin
+  ---
+  duration_ms: 23.593121
+  ...
+# Subtest: FI-14: malformed network definitions fail validation
+ok 4 - FI-14: malformed network definitions fail validation
+  ---
+  duration_ms: 3.300446
+  ...
+# Subtest: FI-15: no network or action passes private context across a boundary
+ok 5 - FI-15: no network or action passes private context across a boundary
+  ---
+  duration_ms: 7.041729
+  ...
+# Subtest: bridge actions reject unexpected or out-of-range arguments
+ok 6 - bridge actions reject unexpected or out-of-range arguments
+  ---
+  duration_ms: 6.286774
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 197.429294

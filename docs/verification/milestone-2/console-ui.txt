@@ -1,0 +1,14 @@
+Console UI check, 23 December 2026
+
+Opened http://localhost:8080/
+- First provider card still shows MoveGo Transport at http://127.0.0.1:8081
+- Durable backend card reported the API online
+- Providers recorded: MoveGo Transport
+- Clicked "Record a demo workflow"
+- Status: Recorded workflow wf_18e35fee-faa3-4366-b73e-fb4724c53102. This does not create a MoveGo booking.
+- Reloaded the console. Workflows recorded: 2
+- Assistant still loaded and listed MoveGo Transport as a partner network
+
+Opened http://127.0.0.1:8081/
+- MoveGo catalog, quote form and booking form still render
+- Page reported 1 simulated booking on this origin from the earlier browser verification

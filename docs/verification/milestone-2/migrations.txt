@@ -1,0 +1,2 @@
+$ tsx src/db/migrate-cli.ts
+Applied migrations: 001_init

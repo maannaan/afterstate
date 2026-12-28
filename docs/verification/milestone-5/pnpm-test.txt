@@ -1,0 +1,443 @@
+$ pnpm --filter @afterstate/protocol test && pnpm --filter @afterstate/evidence test && pnpm --filter @afterstate/provider-signers test && pnpm --filter @afterstate/api test && node --test "apps/providers/movego-transport/tests/*.test.mjs" && node --test "apps/providers/skyroute-flights/tests/*.test.mjs" && node --test "apps/providers/coaststay-hotels/tests/*.test.mjs" && node --test "apps/afterstate-console/tests/*.test.mjs" && node --test "tests/protocol/*.test.mjs"
+$ node --experimental-strip-types --test src/*.test.ts
+TAP version 13
+# (node:7821) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: protocol id and action names stay frozen for Milestone 1
+ok 1 - protocol id and action names stay frozen for Milestone 1
+  ---
+  duration_ms: 2.150215
+  ...
+# Subtest: quote and booking requests reject missing fields
+ok 2 - quote and booking requests reject missing fields
+  ---
+  duration_ms: 2.451375
+  ...
+# Subtest: status lookup requires an original identifier
+ok 3 - status lookup requires an original identifier
+  ---
+  duration_ms: 1.181855
+  ...
+# Subtest: flight, hotel and cancellation contracts accept the demo requests
+ok 4 - flight, hotel and cancellation contracts accept the demo requests
+  ---
+  duration_ms: 1.573067
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.312343
+$ node --test "src/*.test.mjs"
+TAP version 13
+# Subtest: canonical JSON is deterministic and rejects non-integer numbers
+ok 1 - canonical JSON is deterministic and rejects non-integer numbers
+  ---
+  duration_ms: 2.964583
+  ...
+# Subtest: terms bind provider, operation, request and price
+ok 2 - terms bind provider, operation, request and price
+  ---
+  duration_ms: 2.043152
+  ...
+# Subtest: valid Ed25519 receipt verifies
+ok 3 - valid Ed25519 receipt verifies
+  ---
+  duration_ms: 6.36785
+  ...
+# Subtest: invalid signature is rejected
+ok 4 - invalid signature is rejected
+  ---
+  duration_ms: 3.024699
+  ...
+# Subtest: a signature field alone is not trusted
+ok 5 - a signature field alone is not trusted
+  ---
+  duration_ms: 1.344978
+  ...
+# Subtest: modified payload breaks the signature
+ok 6 - modified payload breaks the signature
+  ---
+  duration_ms: 1.039984
+  ...
+# Subtest: extra payload fields are rejected
+ok 7 - extra payload fields are rejected
+  ---
+  duration_ms: 1.224112
+  ...
+# Subtest: wrong provider is rejected even with a valid signature from that provider
+ok 8 - wrong provider is rejected even with a valid signature from that provider
+  ---
+  duration_ms: 0.75314
+  ...
+# Subtest: key registered to another provider cannot verify this provider's receipt
+ok 9 - key registered to another provider cannot verify this provider's receipt
+  ---
+  duration_ms: 1.170674
+  ...
+# Subtest: unknown key id is rejected
+ok 10 - unknown key id is rejected
+  ---
+  duration_ms: 1.127738
+  ...
+# Subtest: receipt signed by a different key than key_id claims is rejected
+ok 11 - receipt signed by a different key than key_id claims is rejected
+  ---
+  duration_ms: 1.510472
+  ...
+# Subtest: wrong operation, workflow, commitment or provider operation id is rejected
+ok 12 - wrong operation, workflow, commitment or provider operation id is rejected
+  ---
+  duration_ms: 4.367939
+  ...
+# Subtest: wrong amount or currency is rejected
+ok 13 - wrong amount or currency is rejected
+  ---
+  duration_ms: 3.168955
+  ...
+# Subtest: request hash and terms hash mismatches are rejected
+ok 14 - request hash and terms hash mismatches are rejected
+  ---
+  duration_ms: 1.584576
+  ...
+# Subtest: invalid, future and too-early timestamps are rejected
+ok 15 - invalid, future and too-early timestamps are rejected
+  ---
+  duration_ms: 2.786818
+  ...
+# Subtest: unexpected operation status is rejected
+ok 16 - unexpected operation status is rejected
+  ---
+  duration_ms: 0.832511
+  ...
+# Subtest: key rotation: retired keys verify older receipts, not newer ones; revoked keys never verify
+ok 17 - key rotation: retired keys verify older receipts, not newer ones; revoked keys never verify
+  ---
+  duration_ms: 2.450295
+  ...
+# Subtest: public key import refuses private key material
+ok 18 - public key import refuses private key material
+  ---
+  duration_ms: 0.670771
+  ...
+# Subtest: malformed envelopes are rejected without throwing
+ok 19 - malformed envelopes are rejected without throwing
+  ---
+  duration_ms: 0.974704
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.105792
+$ node --test "tests/*.test.mjs"
+TAP version 13
+# Subtest: skyroute: signs a receipt that verifies against its published key
+ok 1 - skyroute: signs a receipt that verifies against its published key
+  ---
+  duration_ms: 72.33503
+  ...
+# Subtest: coaststay: signs a receipt that verifies against its published key
+ok 2 - coaststay: signs a receipt that verifies against its published key
+  ---
+  duration_ms: 24.817085
+  ...
+# Subtest: movego: signs a receipt that verifies against its published key
+ok 3 - movego: signs a receipt that verifies against its published key
+  ---
+  duration_ms: 20.652867
+  ...
+# Subtest: repeated request returns the identical receipt; a conflicting one is refused
+ok 4 - repeated request returns the identical receipt; a conflicting one is refused
+  ---
+  duration_ms: 19.23257
+  ...
+# Subtest: signer refuses terms it would not book
+ok 5 - signer refuses terms it would not book
+  ---
+  duration_ms: 14.593929
+  ...
+# Subtest: signer only accepts signing requests from its own provider origin
+ok 6 - signer only accepts signing requests from its own provider origin
+  ---
+  duration_ms: 10.785208
+  ...
+# Subtest: private keys stay on disk with owner-only permissions and never appear in public output
+ok 7 - private keys stay on disk with owner-only permissions and never appear in public output
+  ---
+  duration_ms: 12.447154
+  ...
+# Subtest: key rotation keeps the retired public key published and signs new receipts with the new key
+ok 8 - key rotation keeps the retired public key published and signs new receipts with the new key
+  ---
+  duration_ms: 20.182673
+  ...
+# Subtest: bookings and idempotency survive a provider restart
+ok 9 - bookings and idempotency survive a provider restart
+  ---
+  duration_ms: 16.059017
+  ...
+# Subtest: concurrent duplicate bookings create one reservation
+ok 10 - concurrent duplicate bookings create one reservation
+  ---
+  duration_ms: 21.65016
+  ...
+# Subtest: demo fault injection is off unless enabled
+ok 11 - demo fault injection is off unless enabled
+  ---
+  duration_ms: 6.582735
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 411.804112
+$ vitest run
+
+ RUN  v3.2.7 apps/afterstate-api
+
+ ✓ tests/recovery.test.ts (20 tests) 1341ms
+   ✓ recovery engine > scenario A: confirms all three bookings from verified receipts  341ms
+ ✓ tests/commitments-evidence.test.ts (5 tests) 529ms
+ ✓ tests/reliability.test.ts (8 tests) 471ms
+ ✓ tests/api.test.ts (6 tests) 308ms
+ ✓ tests/persistence.test.ts (5 tests) 291ms
+ ✓ tests/state-machine.test.ts (2 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  11:13:00
+   Duration  9.17s (transform 355ms, setup 0ms, collect 4.24s, tests 2.95s, environment 2ms, prepare 663ms)
+
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts TR-309
+ok 1 - quote refuses an unknown service and accepts TR-309
+  ---
+  duration_ms: 1.483765
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 2 - the same idempotency key returns one booking
+  ---
+  duration_ms: 2.230902
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 3 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.445761
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 4 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.457931
+  ...
+# Subtest: published network and manifest exist after build
+ok 5 - published network and manifest exist after build
+  ---
+  duration_ms: 9.500282
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.172142
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts FL-102
+ok 1 - quote refuses an unknown service and accepts FL-102
+  ---
+  duration_ms: 2.160974
+  ...
+# Subtest: booking creates a confirmed simulated flight
+ok 2 - booking creates a confirmed simulated flight
+  ---
+  duration_ms: 3.008562
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 3 - the same idempotency key returns one booking
+  ---
+  duration_ms: 0.317082
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 4 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.406324
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 5 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.448786
+  ...
+# Subtest: cancellation quote and cancel stay on this provider
+ok 6 - cancellation quote and cancel stay on this provider
+  ---
+  duration_ms: 0.462369
+  ...
+# Subtest: booking without a traveller name is refused
+ok 7 - booking without a traveller name is refused
+  ---
+  duration_ms: 0.315191
+  ...
+# Subtest: storage key is independent of other providers
+ok 8 - storage key is independent of other providers
+  ---
+  duration_ms: 0.360188
+  ...
+# Subtest: published network and manifest exist after build
+ok 9 - published network and manifest exist after build
+  ---
+  duration_ms: 13.889411
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.82138
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts HT-205
+ok 1 - quote refuses an unknown service and accepts HT-205
+  ---
+  duration_ms: 1.935778
+  ...
+# Subtest: booking creates a confirmed simulated stay
+ok 2 - booking creates a confirmed simulated stay
+  ---
+  duration_ms: 3.180904
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 3 - the same idempotency key returns one booking
+  ---
+  duration_ms: 0.369052
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 4 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.430159
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 5 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.485662
+  ...
+# Subtest: cancellation quote and cancel stay on this provider
+ok 6 - cancellation quote and cancel stay on this provider
+  ---
+  duration_ms: 0.474085
+  ...
+# Subtest: booking without a guest name is refused
+ok 7 - booking without a guest name is refused
+  ---
+  duration_ms: 0.325544
+  ...
+# Subtest: storage key is independent of other providers
+ok 8 - storage key is independent of other providers
+  ---
+  duration_ms: 0.235753
+  ...
+# Subtest: published network and manifest exist after build
+ok 9 - published network and manifest exist after build
+  ---
+  duration_ms: 15.187906
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.215567
+TAP version 13
+# Subtest: console manifest lists the three independent provider origins
+ok 1 - console manifest lists the three independent provider origins
+  ---
+  duration_ms: 7.846882
+  ...
+# Subtest: console network calls each provider network URL
+ok 2 - console network calls each provider network URL
+  ---
+  duration_ms: 1.819781
+  ...
+# Subtest: console state lists three providers and the demo trip in minor units
+ok 3 - console state lists three providers and the demo trip in minor units
+  ---
+  duration_ms: 2.628597
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138.408115
+TAP version 13
+# Subtest: movego-transport bridge actions register with the official runtime
+ok 1 - movego-transport bridge actions register with the official runtime
+  ---
+  duration_ms: 15.684131
+  ...
+# Subtest: skyroute-flights bridge actions register with the official runtime
+ok 2 - skyroute-flights bridge actions register with the official runtime
+  ---
+  duration_ms: 12.118854
+  ...
+# Subtest: coaststay-hotels bridge actions register with the official runtime
+ok 3 - coaststay-hotels bridge actions register with the official runtime
+  ---
+  duration_ms: 9.097032
+  ...
+# Subtest: no private keys or client-side signing exist in browser assets, manifests or networks
+ok 4 - no private keys or client-side signing exist in browser assets, manifests or networks
+  ---
+  duration_ms: 30.357032
+  ...
+# Subtest: public manifests and network files contain no signing secrets or private JWK fields
+ok 5 - public manifests and network files contain no signing secrets or private JWK fields
+  ---
+  duration_ms: 1.2863
+  ...
+# Subtest: each provider publishes its own closed manifest and network
+ok 6 - each provider publishes its own closed manifest and network
+  ---
+  duration_ms: 10.744016
+  ...
+# Subtest: console allowed peers match the three provider origins
+ok 7 - console allowed peers match the three provider origins
+  ---
+  duration_ms: 2.270821
+  ...
+# Subtest: console and provider runtimes match the vendored official runtime
+ok 8 - console and provider runtimes match the vendored official runtime
+  ---
+  duration_ms: 85.815418
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.607884

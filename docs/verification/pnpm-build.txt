@@ -1,0 +1,92 @@
+$ pnpm -r --if-present build && node scripts/build-networks.mjs
+packages/protocol build$ tsc -p tsconfig.json --noEmit
+apps/providers/movego-transport build$ node ../../../vendor/agentify-website/scripts/build_network.mjs movego_transport.hocon --manifest agent-manifest.json
+apps/afterstate-console build$ node ../../vendor/agentify-website/scripts/build_network.mjs public/afterstate_console.hocon --manifest public/agent-manifest.json && vite build
+apps/providers/movego-transport build: Network: movego_transport
+apps/providers/movego-transport build: Front agent: movego_assistant
+apps/providers/movego-transport build: Agents: 1
+apps/providers/movego-transport build: Toolbox agents for website actions: 5, 5 of them added by this build for names agents list
+apps/providers/movego-transport build:   - movego_assistant: 3277 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_provider_state, website_quote_service, website_get_operation_status, website_create_booking, website_book_transfer]
+apps/providers/movego-transport build:   - website_get_provider_state: toolbox agent for the website action get_provider_state (added)
+apps/providers/movego-transport build:   - website_quote_service: toolbox agent for the website action quote_service (added)
+apps/providers/movego-transport build:   - website_get_operation_status: toolbox agent for the website action get_operation_status (added)
+apps/providers/movego-transport build:   - website_create_booking: toolbox agent for the website action create_booking (added)
+apps/providers/movego-transport build:   - website_book_transfer: toolbox agent for the website action book_transfer (added)
+apps/providers/movego-transport build: Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+apps/providers/movego-transport build: Added to every agent by the runtime: render_cruse
+apps/providers/movego-transport build: Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+apps/providers/movego-transport build: OK: wrote these files:
+apps/providers/movego-transport build:   - movego_transport.network.json
+apps/providers/movego-transport build:   - agent-mcp.json
+apps/providers/movego-transport build:   - .well-known/nsdeploy.json
+apps/providers/movego-transport build:   - .well-known/nsdeploy-agent.json
+apps/providers/movego-transport build:   - bridge/action-bridge.html
+apps/providers/movego-transport build:   - bridge/agent-manifest.json
+apps/afterstate-console build: Network: afterstate_console
+apps/afterstate-console build: Front agent: afterstate_assistant
+apps/afterstate-console build: Agents: 1
+apps/afterstate-console build: Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+apps/afterstate-console build:   - afterstate_assistant: 3911 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_console_state, http://127.0.0.1:8081/movego_transport]
+apps/afterstate-console build:   - website_get_console_state: toolbox agent for the website action get_console_state (added)
+apps/afterstate-console build: Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+apps/afterstate-console build: Added to every agent by the runtime: render_cruse
+apps/afterstate-console build: Bridge: bridge/action-bridge.html (shares no actions)
+apps/afterstate-console build: Partner tools: movego_transport -> http://127.0.0.1:8081/movego_transport ("MoveGo Transport")
+apps/afterstate-console build:   Before hosting: http://127.0.0.1:8081/movego_transport works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+apps/afterstate-console build: OK: wrote these files:
+apps/afterstate-console build:   - public/afterstate_console.network.json
+apps/afterstate-console build:   - public/agent-mcp.json
+apps/afterstate-console build:   - public/.well-known/nsdeploy.json
+apps/afterstate-console build:   - public/.well-known/nsdeploy-agent.json
+apps/afterstate-console build:   - public/bridge/action-bridge.html
+apps/afterstate-console build:   - public/bridge/agent-manifest.json
+apps/providers/movego-transport build: Done
+apps/afterstate-console build: vite v7.3.8 building client environment for production...
+apps/afterstate-console build: transforming...
+packages/protocol build: Done
+apps/afterstate-console build: ✓ 29 modules transformed.
+apps/afterstate-console build: rendering chunks...
+apps/afterstate-console build: computing gzip size...
+apps/afterstate-console build: dist/index.html                   1.46 kB │ gzip:  0.69 kB
+apps/afterstate-console build: dist/assets/index-ClBMVDry.css    2.45 kB │ gzip:  0.96 kB
+apps/afterstate-console build: dist/assets/index-yinSN1BP.js   223.73 kB │ gzip: 69.79 kB
+apps/afterstate-console build: ✓ built in 1.52s
+apps/afterstate-console build: Done
+Network: movego_transport
+Front agent: movego_assistant
+Agents: 1
+Toolbox agents for website actions: 5, 5 of them added by this build for names agents list
+  - movego_assistant: 3277 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_provider_state, website_quote_service, website_get_operation_status, website_create_booking, website_book_transfer]
+  - website_get_provider_state: toolbox agent for the website action get_provider_state (added)
+  - website_quote_service: toolbox agent for the website action quote_service (added)
+  - website_get_operation_status: toolbox agent for the website action get_operation_status (added)
+  - website_create_booking: toolbox agent for the website action create_booking (added)
+  - website_book_transfer: toolbox agent for the website action book_transfer (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: wrote these files:
+  - movego_transport.network.json
+  - agent-mcp.json
+  - .well-known/nsdeploy.json
+  - .well-known/nsdeploy-agent.json
+  - bridge/action-bridge.html
+  - bridge/agent-manifest.json
+Network: afterstate_console
+Front agent: afterstate_assistant
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - afterstate_assistant: 3911 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_console_state, http://127.0.0.1:8081/movego_transport]
+  - website_get_console_state: toolbox agent for the website action get_console_state (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: movego_transport -> http://127.0.0.1:8081/movego_transport ("MoveGo Transport")
+  Before hosting: http://127.0.0.1:8081/movego_transport works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: wrote these files:
+  - public/afterstate_console.network.json
+  - public/agent-mcp.json
+  - public/.well-known/nsdeploy.json
+  - public/.well-known/nsdeploy-agent.json
+  - public/bridge/action-bridge.html
+  - public/bridge/agent-manifest.json

@@ -1,0 +1,21 @@
+AFTERSTATE Milestone 5 browser verification (scripted model, official runtime)
+PASS  skyroute-signed-booking-through-runtime
+        {"status":"SUCCEEDED","reference":"SR-C0011"}
+PASS  skyroute-approved-cancellation-through-runtime
+        {"status":"SUCCEEDED"}
+PASS  coaststay-signed-booking-through-runtime
+        {"status":"SUCCEEDED","reference":"CS-C0007"}
+PASS  movego-signed-booking-through-runtime
+        {"status":"SUCCEEDED","reference":"MG-C0025"}
+PASS  dropped-response-is-unknown
+        {"provider":{"ok":false,"outcome":"UNKNOWN","reason":"The provider response was lost. Do not book again; reconcile this operation."},"status":"UNKNOWN"}
+PASS  reconciled-to-confirmed
+        {"status":"SUCCEEDED","decision":{"decision":"CONFIRM","reasons":["VERIFIED_RECEIPT"],"evidenceIds":["evd_5f386768-8f85-46ae-a18e-1a2d0b42dc8d","evd_b819ea32-eb17-4069-84df-3a71f56aba7e"]}}
+PASS  exactly-one-booking
+        {"operations":1,"receipts":1}
+PASS  rejection-fails-and-proposes-replacement
+        {"status":"FAILED","proposals":[{"type":"REPLACE","cost":180000}]}
+PASS  no-critical-browser-errors
+        []
+
+Result: PASS (9/9)

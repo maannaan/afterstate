@@ -1,0 +1,88 @@
+Network: movego_transport
+Front agent: movego_assistant
+Agents: 1
+Toolbox agents for website actions: 5, 5 of them added by this build for names agents list
+  - movego_assistant: 3277 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_provider_state, website_quote_service, website_get_operation_status, website_create_booking, website_book_transfer]
+  - website_get_provider_state: toolbox agent for the website action get_provider_state (added)
+  - website_quote_service: toolbox agent for the website action quote_service (added)
+  - website_get_operation_status: toolbox agent for the website action get_operation_status (added)
+  - website_create_booking: toolbox agent for the website action create_booking (added)
+  - website_book_transfer: toolbox agent for the website action book_transfer (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - movego_transport.network.json
+  - agent-mcp.json
+  - .well-known/nsdeploy.json
+  - .well-known/nsdeploy-agent.json
+  - bridge/action-bridge.html
+  - bridge/agent-manifest.json
+Network: skyroute_flights
+Front agent: skyroute_assistant
+Agents: 1
+Toolbox agents for website actions: 8, 8 of them added by this build for names agents list
+  - skyroute_assistant: 3471 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_provider_state, website_quote_service, website_get_operation_status, website_get_cancellation_quote, website_create_booking, website_cancel_booking, website_book_flight, website_cancel_flight]
+  - website_get_provider_state: toolbox agent for the website action get_provider_state (added)
+  - website_quote_service: toolbox agent for the website action quote_service (added)
+  - website_get_operation_status: toolbox agent for the website action get_operation_status (added)
+  - website_get_cancellation_quote: toolbox agent for the website action get_cancellation_quote (added)
+  - website_create_booking: toolbox agent for the website action create_booking (added)
+  - website_cancel_booking: toolbox agent for the website action cancel_booking (added)
+  - website_book_flight: toolbox agent for the website action book_flight (added)
+  - website_cancel_flight: toolbox agent for the website action cancel_flight (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - skyroute_flights.network.json
+  - agent-mcp.json
+  - .well-known/nsdeploy.json
+  - .well-known/nsdeploy-agent.json
+  - bridge/action-bridge.html
+  - bridge/agent-manifest.json
+Network: coaststay_hotels
+Front agent: coaststay_assistant
+Agents: 1
+Toolbox agents for website actions: 8, 8 of them added by this build for names agents list
+  - coaststay_assistant: 3471 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_provider_state, website_quote_service, website_get_operation_status, website_get_cancellation_quote, website_create_booking, website_cancel_booking, website_book_stay, website_cancel_stay]
+  - website_get_provider_state: toolbox agent for the website action get_provider_state (added)
+  - website_quote_service: toolbox agent for the website action quote_service (added)
+  - website_get_operation_status: toolbox agent for the website action get_operation_status (added)
+  - website_get_cancellation_quote: toolbox agent for the website action get_cancellation_quote (added)
+  - website_create_booking: toolbox agent for the website action create_booking (added)
+  - website_cancel_booking: toolbox agent for the website action cancel_booking (added)
+  - website_book_stay: toolbox agent for the website action book_stay (added)
+  - website_cancel_stay: toolbox agent for the website action cancel_stay (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - coaststay_hotels.network.json
+  - agent-mcp.json
+  - .well-known/nsdeploy.json
+  - .well-known/nsdeploy-agent.json
+  - bridge/action-bridge.html
+  - bridge/agent-manifest.json
+Network: afterstate_console
+Front agent: afterstate_assistant
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - afterstate_assistant: 4383 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_console_state, http://127.0.0.1:8081/movego_transport, http://127.0.0.1:8082/skyroute_flights, http://127.0.0.1:8083/coaststay_hotels]
+  - website_get_console_state: toolbox agent for the website action get_console_state (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: movego_transport -> http://127.0.0.1:8081/movego_transport ("MoveGo Transport")
+  Before hosting: http://127.0.0.1:8081/movego_transport works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: skyroute_flights -> http://127.0.0.1:8082/skyroute_flights ("SkyRoute Flights")
+  Before hosting: http://127.0.0.1:8082/skyroute_flights works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: coaststay_hotels -> http://127.0.0.1:8083/coaststay_hotels ("CoastStay Hotels")
+  Before hosting: http://127.0.0.1:8083/coaststay_hotels works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - public/afterstate_console.network.json
+  - public/agent-mcp.json
+  - public/.well-known/nsdeploy.json
+  - public/.well-known/nsdeploy-agent.json
+  - public/bridge/action-bridge.html
+  - public/bridge/agent-manifest.json

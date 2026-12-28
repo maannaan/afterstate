@@ -1,0 +1,16 @@
+Official snapshot commit: 6d14439f0e3c311e83b48ed84ba0fb6fae1d0fb4
+
+=== console public/runtime vs vendor ===
+console_public_diff_exit:0
+
+=== console dist/runtime vs vendor ===
+console_dist_diff_exit:0
+
+=== MoveGo runtime vs vendor ===
+movego_diff_exit:0
+
+=== file counts ===
+vendor: 39
+console public: 39
+console dist: 39
+movego: 39

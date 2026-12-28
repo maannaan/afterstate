@@ -1,0 +1,160 @@
+=== Console origin ===
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-store
+Content-Length: 1461
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== MoveGo origin ===
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-store
+Content-Length: 3565
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== MoveGo manifest CORS from console origin ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 2039
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== MoveGo network CORS from console origin ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 5308
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== Console manifest CORS from MoveGo origin ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 1910
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== Console network CORS from MoveGo origin ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 5553
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== MoveGo well-known ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 330
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== Console well-known ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 344
+Date: Wed, 23 Dec 2026 12:42:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== Cross-origin fetch bodies ===
+{
+  "brand": "MoveGo Transport Assistant",
+  "networks": [
+    {
+      "name": "movego_transport",
+      "front_man": "movego_assistant",
+      "hocon": "./movego_transport.network.json",
+      "description": "Ask about simulated airport transfers, get a quote, and create a simulated booking.",
+      "tags": ["agentified-website", "simulated-provider"],
+      "sample_queries": [
+        "Which airport transfers do you offer, and what do they cost?",
+        "Quote TR-309 for 2 passengers on 2027-01-20.",
+        "Book TR-309 for 2 passengers on 2027-01-20.",
+        "Can you take a real payment or dispatch a real car?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "MoveGo does not call other sites in Milestone 1."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "movego_transport",
+    "front_man": "movego_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#9a3412" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "movego_transport",
+        "front_man": "movego_assistant",
+        "aliases": ["movego_transport", "movego_assistant"],
+        "url": "movego_transport"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_provider_state",
+      "quote_service",
+      "get_operation_status",
+      "create_booking",
+      "book_transfer"
+    ]
+  }
+}
+
+movego_assistant
+['website_get_provider_state', 'website_quote_service', 'website_get_operation_status', 'website_create_booking', 'website_book_transfer']

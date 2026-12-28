@@ -1,0 +1,54 @@
+AFTERSTATE Milestone 1 browser verification
+Mode: scripted-browser
+Live model: false
+No live model API key was available. Browser turns used the official runtime with LlmClient.chat replaced by a scripted stand-in. Consent cards, confirmation dialogs and provider windows were the real page UI.
+
+PASS  console-origin
+        "http://localhost:8080"
+PASS  console-discovers-movego-network
+        {"peers":["http://127.0.0.1:8081","http://127.0.0.1:8082","http://127.0.0.1:8083"],"tools":["website_get_console_state","http://127.0.0.1:8081/movego_transport","http://127.0.0.1:8082/skyroute_flights","http://127.0.0.1:8083/coaststay_hotels"],"agentsTextHasMoveGo":true}
+PASS  console-loads-movego-files-cross-origin
+        {"manifestStatus":200,"networkStatus":200,"brand":"MoveGo Transport Assistant","network":"movego_transport","front":"movego_assistant"}
+PASS  console-does-not-own-movego-bookings
+        null
+PASS  movego-origin
+        "http://127.0.0.1:8081"
+PASS  origins-are-distinct
+        {"console":"http://localhost:8080","movego":"http://127.0.0.1:8081"}
+PASS  consent-identifies-provider-and-origin
+        {"title":"🔗 Contact MoveGo Transport on your behalf?","origin":"127.0.0.1:8081 · est. ~172 tokens","request":"“Quote TR-309 for 2 passengers on 2027-01-20.”"}
+PASS  decline-prevents-peer-contact
+        {"beforeDecline":0,"afterDecline":[],"turn":"The user declined to contact 127.0.0.1:8081. Proceed without it and note that to the user."}
+PASS  allow-consent-card
+        {"title":"🔗 Contact MoveGo Transport on your behalf?","origin":"127.0.0.1:8081 · est. ~172 tokens","request":"“Quote TR-309 for 2 passengers on 2027-01-20.”"}
+PASS  allow-permits-peer-fetch
+        ["http://127.0.0.1:8081/agent-manifest.json","http://127.0.0.1:8081/movego_transport.network.json","http://127.0.0.1:8081/links.json","http://127.0.0.1:8081/bridge/action-bridge.html","http://127.0.0.1:8081/bridge/action-bridge.html"]
+PASS  peer-quote-capability-executed
+        {"quoteTools":["website_get_provider_state","website_quote_service","website_get_operation_status","website_book_transfer","render_cruse"],"quoteOrigin":"127.0.0.1:8081","turn":"{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#quote_service\\\",\\\"requestId\\\":\\\"1ec4bc1b-1a5e-419f-84ba-0905ba1ea54a:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"simulated\\\":true,\\\"serviceId\\\":\\\"TR-309\\\",\\\"serviceName\\\":\\\"Airport sedan transfer\\\",\\\"pickupDate\\\":\\\"2027-01-20\\\",\\\"passengerCount\\\":2,\\\"amountMinor\\\":120000,\\\"currency\\\":\\\"INR\\\",\\\"pickupLocation\\\":\\\"Goa Airport\\\",\\\"dropLocation\\\":\\\"Calangute\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-3\"}}"}
+PASS  provider-read-runs-on-movego-origin
+        {"quoteOrigin":"127.0.0.1:8081","iframeOrigins":[],"bridgeRequests":["http://127.0.0.1:8081/bridge/action-bridge.html","http://127.0.0.1:8081/bridge/action-bridge.html"]}
+PASS  no-key-or-private-context-leaked-to-movego
+        {"dummyKey":false,"privateMarker":false}
+PASS  partner-write-opens-movego-window
+        {"prompt":{"title":"MoveGo Transport will open its own window, so you can check and finish this there.","origin":"Opens on 127.0.0.1:8081"},"popupOrigin":"http://127.0.0.1:8081"}
+PASS  partner-booking-persists-on-movego
+        {"bookings":[{"id":"MG-309","key":"as_op_peer_book_v1","status":"CONFIRMED"}],"turn":"{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#book_transfer\\\",\\\"requestId\\\":\\\"d7390d3f-58e5-4e59-9f61-10871ec5c449:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"providerOperationId\\\":\\\"MG-309\\\",\\\"status\\\":\\\"CONFIRMED\\\",\\\"amountMinor\\\":120000,\\\"currency\\\":\\\"INR\\\",\\\"note\\\":\\\"Done. The visitor confirmed on MoveGo. The chat gets the reference, not the traveller name.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-5\"}}"}
+PASS  declining-provider-confirmation-creates-no-booking
+        {"bookings":[],"turn":"{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#book_transfer\\\",\\\"requestId\\\":\\\"e9628024-deec-4468-ad83-024ae0cb6a72:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":false,\\\"reason\\\":\\\"The visitor cancelled in MoveGo's window. Nothing was booked.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-7\"}}"}
+PASS  console-cannot-bypass-provider-confirmation
+        {"movegoBookings":0,"consoleStorage":null,"turn":"{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#book_transfer\\\",\\\"requestId\\\":\\\"ce855efd-5423-4249-a3cd-6dfee6f99f20:0\\\",\\\"status\\\":\\\"unknown\\\",\\\"error\\\":\\\"Action window cancelled; action not started.\\\"}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-9\"}}"}
+PASS  page-quote
+        "Quote: ₹1200 for Airport sedan transfer."
+PASS  page-booking-persists
+        {"firstBookText":"Simulated booking MG-309 is CONFIRMED.","duplicateText":"Simulated booking MG-309 is CONFIRMED.","booking":{"providerOperationId":"MG-309","idempotencyKey":"as_op_browser_v1","requestHash":"TR-309|2027-01-20|2","serviceId":"TR-309","pickupDate":"2027-01-20","passengerCount":2,"amountMinor":120000,"currency":"INR","status":"CONFIRMED","travellerName":"Verify Traveller","createdAt":"2026-12-28T06:00:11.956Z"}}
+PASS  page-duplicate-returns-original
+        "Simulated booking MG-309 is CONFIRMED."
+PASS  page-conflict-rejected-original-unchanged
+        {"conflictText":"This idempotency key was already used with a different request.","booking":{"providerOperationId":"MG-309","idempotencyKey":"as_op_browser_v1","requestHash":"TR-309|2027-01-20|2","serviceId":"TR-309","pickupDate":"2027-01-20","passengerCount":2,"amountMinor":120000,"currency":"INR","status":"CONFIRMED","travellerName":"Verify Traveller","createdAt":"2026-12-28T06:00:11.956Z"}}
+PASS  page-confirmation-required-and-decline-creates-nothing
+        {"confirmDialog":"Create this simulated booking?\n\nMoveGo will record a simulated transfer on this origin. No payment is taken and no real car is dispatched.\n\nService\nAirport sedan transfer\nDate\n2027-01-20\nPassengers\n2\nTotal\n₹1200\nName\nVerify Traveller\nTechnical details\nCreate simulated bookingDon't book","bookings":0,"turn":"{\"action\":\"http://127.0.0.1:8081/movego_transport#create_booking\",\"status\":\"cancelled\",\"message\":\"Customer declined; nothing was submitted.\"}"}
+PASS  no-critical-browser-errors
+        []
+
+
+Result: PASS (23/23)

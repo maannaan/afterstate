@@ -1,0 +1,93 @@
+{
+  "mode": "scripted-browser",
+  "liveModel": false,
+  "checks": [
+    {
+      "name": "skyroute-signed-booking-through-runtime",
+      "ok": true,
+      "detail": {
+        "status": "SUCCEEDED",
+        "reference": "SR-C0014"
+      }
+    },
+    {
+      "name": "skyroute-approved-cancellation-through-runtime",
+      "ok": true,
+      "detail": {
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "name": "coaststay-signed-booking-through-runtime",
+      "ok": true,
+      "detail": {
+        "status": "SUCCEEDED",
+        "reference": "CS-C0009"
+      }
+    },
+    {
+      "name": "movego-signed-booking-through-runtime",
+      "ok": true,
+      "detail": {
+        "status": "SUCCEEDED",
+        "reference": "MG-C0039"
+      }
+    },
+    {
+      "name": "dropped-response-is-unknown",
+      "ok": true,
+      "detail": {
+        "provider": {
+          "ok": false,
+          "outcome": "UNKNOWN",
+          "reason": "The provider response was lost. Do not book again; reconcile this operation."
+        },
+        "status": "UNKNOWN"
+      }
+    },
+    {
+      "name": "reconciled-to-confirmed",
+      "ok": true,
+      "detail": {
+        "status": "SUCCEEDED",
+        "decision": {
+          "decision": "CONFIRM",
+          "reasons": [
+            "VERIFIED_RECEIPT"
+          ],
+          "evidenceIds": [
+            "evd_2ea0a488-9648-441e-a35f-c5e30d8fcde2",
+            "evd_c6b4045c-eebd-46ab-90c5-61953abf0f73"
+          ]
+        }
+      }
+    },
+    {
+      "name": "exactly-one-booking",
+      "ok": true,
+      "detail": {
+        "operations": 1,
+        "receipts": 1
+      }
+    },
+    {
+      "name": "rejection-fails-and-proposes-replacement",
+      "ok": true,
+      "detail": {
+        "status": "FAILED",
+        "proposals": [
+          {
+            "type": "REPLACE",
+            "cost": 180000
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-critical-browser-errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": true
+}

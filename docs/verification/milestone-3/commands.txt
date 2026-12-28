@@ -1,0 +1,17 @@
+AFTERSTATE Milestone 3 verification commands
+Date: 23 December 2026
+
+pnpm build
+pnpm test
+pnpm check:networks
+pnpm check:partners
+node scripts/verify-milestone-3.mjs
+node scripts/verify-browser.mjs
+node vendor/conformance/check_site.mjs http://localhost:8080/ --local-site --scripted-only
+node vendor/conformance/check_site.mjs http://127.0.0.1:8082/ --local-site --scripted-only
+node vendor/conformance/check_site.mjs http://127.0.0.1:8083/ --local-site --scripted-only
+node vendor/conformance/check_site.mjs http://127.0.0.1:8081/ --local-site --scripted-only
+diff -rq vendor/agentify-website/runtime apps/afterstate-console/public/runtime
+diff -rq vendor/agentify-website/runtime apps/providers/movego-transport/runtime
+diff -rq vendor/agentify-website/runtime apps/providers/skyroute-flights/runtime
+diff -rq vendor/agentify-website/runtime apps/providers/coaststay-hotels/runtime

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: quote refuses an unknown service and accepts TR-309
+ok 1 - quote refuses an unknown service and accepts TR-309
+  ---
+  duration_ms: 1.494774
+  ...
+# Subtest: the same idempotency key returns one booking
+ok 2 - the same idempotency key returns one booking
+  ---
+  duration_ms: 2.709905
+  ...
+# Subtest: reusing an idempotency key with a different request is rejected
+ok 3 - reusing an idempotency key with a different request is rejected
+  ---
+  duration_ms: 0.459757
+  ...
+# Subtest: status lookup uses the original idempotency key
+ok 4 - status lookup uses the original idempotency key
+  ---
+  duration_ms: 0.580305
+  ...
+# Subtest: published network and manifest exist after build
+ok 5 - published network and manifest exist after build
+  ---
+  duration_ms: 13.862451
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.699616

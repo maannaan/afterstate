@@ -1,0 +1,191 @@
+{
+  "mode": "console-ui",
+  "liveModel": false,
+  "checks": [
+    {
+      "name": "trip-form-validates-dates",
+      "ok": true,
+      "detail": "The return date must be after the departure date."
+    },
+    {
+      "name": "no-provider-contact-before-consent",
+      "ok": true,
+      "detail": {
+        "contacted": 0,
+        "frames": 0
+      }
+    },
+    {
+      "name": "consent-card-shows-origin-and-network",
+      "ok": true,
+      "detail": "SkyRoute Flights\nNo consent\nOrigin\nhttp://127.0.0.1:7082\nNetwork\nskyroute_flights\nCapabilities\nGet provider state, Quote service, Create booking, Get operation status, Get cancellation quote, Cancel b"
+    },
+    {
+      "name": "consent-can-be-declined",
+      "ok": true,
+      "detail": "Declined"
+    },
+    {
+      "name": "a-skyroute-confirmed-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "origin": "http://127.0.0.1:7082",
+        "notice": "SkyRoute Flights: booking confirmed (SR-C0001). A receipt signed by the provider matches the accepted terms."
+      }
+    },
+    {
+      "name": "a-coaststay-confirmed-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "origin": "http://127.0.0.1:7083",
+        "notice": "CoastStay Hotels: booking confirmed (CS-C0001). A receipt signed by the provider matches the accepted terms."
+      }
+    },
+    {
+      "name": "a-movego-confirmed-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "origin": "http://127.0.0.1:7081",
+        "notice": "MoveGo Transport: booking confirmed (MG-C0001). A receipt signed by the provider matches the accepted terms."
+      }
+    },
+    {
+      "name": "e-duplicate-request-reuses-operation",
+      "ok": true,
+      "detail": {
+        "dup": "Duplicate request recognised. AFTERSTATE reused operation op_8a2fa34c-ece4-4167-b352-0c3428dfdd8a and created nothing new.",
+        "operations": 3
+      }
+    },
+    {
+      "name": "evidence-panel-shows-verified-receipt",
+      "ok": true,
+      "detail": "Receipt: Confirmed\nClose\n\nVerified Signed by SkyRoute Flights and bound to this exact operation.\n\nProvider\nSkyRoute Flights\nBooking reference\nSR-C0001\nStatus\nCO"
+    },
+    {
+      "name": "a-itinerary-total",
+      "ok": true,
+      "detail": "Total confirmed cost: ₹25,700 of ₹35,000 budget"
+    },
+    {
+      "name": "json-report-downloads",
+      "ok": true,
+      "detail": {
+        "itinerary": 3,
+        "evidence": 3,
+        "events": 32
+      }
+    },
+    {
+      "name": "approved-cancellation-refunds",
+      "ok": true,
+      "detail": {
+        "notice": "SkyRoute Flights: cancellation confirmed (SR-C0001). A receipt signed by the provider matches the accepted terms.",
+        "total": 1670000
+      }
+    },
+    {
+      "name": "b-replacement-shows-cost-and-origin",
+      "ok": true,
+      "detail": "BOOK A REPLACEMENT\nMedium risk\n\nMoveGo Transport rejected the original booking. Airport SUV transfer is available instead.\n\nProvider\nMoveGo Transport (http://127.0.0.1:7081)\nAction\nTR-410 · 2027-01-20 · 2 travellers\nExpe"
+    },
+    {
+      "name": "b-rejecting-recovery-sends-nothing",
+      "ok": true,
+      "detail": {
+        "rejected": "Proposal rejected. Nothing was sent to the provider.",
+        "operations": 1
+      }
+    },
+    {
+      "name": "b-approved-replacement-confirmed",
+      "ok": true,
+      "detail": {
+        "health": "COMPLETED",
+        "total": 180000
+      }
+    },
+    {
+      "name": "c-unknown-is-explained",
+      "ok": true,
+      "detail": "MoveGo Transport booking\nUnknown\n\nTR-309 · 2027-01-20 · 2 travellers · ₹1,200 · op_d2497774-61fd-41f9-a9ca-8af64421c4b3\n\nWHAT HAPPENED\n\nThe provider's answer was lost on the way back. The request may have been completed. Reported: The provider response was lost. Do not book again; reconcile this ope"
+    },
+    {
+      "name": "c-unavailable-status-stays-unknown",
+      "ok": true,
+      "detail": "MoveGo Transport: outcome unknown. The provider's status service could not be reached."
+    },
+    {
+      "name": "c-reconciled-to-one-booking",
+      "ok": true,
+      "detail": [
+        "SUCCEEDED"
+      ]
+    },
+    {
+      "name": "d-contradiction-needs-manual-review",
+      "ok": true,
+      "detail": "MoveGo Transport booking\nManual review\n\nTR-309 · 2027-01-20 · 2 travellers · ₹1,200 · op_d2497774-61fd-41f9-a9ca-8af64421c4b3\n\nWHAT HAPPENED\n\nThe provider signed two statements that contradict each other.\n\nWHAT IS UNCERTAIN\n\nWhich statement"
+    },
+    {
+      "name": "declining-in-provider-window-is-a-signed-failure",
+      "ok": true,
+      "detail": "FAILED"
+    },
+    {
+      "name": "closed-provider-window-is-unknown",
+      "ok": true,
+      "detail": "UNKNOWN"
+    },
+    {
+      "name": "reload-restores-trip-without-consent",
+      "ok": true,
+      "detail": "CoastStay Hotels\nNo consent\nOrigin\nhttp://127.0.0.1:7083\nNetwork\ncoaststay_hotel"
+    },
+    {
+      "name": "assistant-sees-current-trip",
+      "ok": true,
+      "detail": {
+        "workflowId": "wf_1b123cb9-3069-4aee-96b0-79147e579730",
+        "destination": "Goa",
+        "startDate": "2027-01-20",
+        "endDate": "2027-01-23",
+        "travellers": 2,
+        "budgetMinor": 3500000,
+        "confirmedTotalMinor": 0,
+        "health": "RECONCILING",
+        "operations": [
+          {
+            "providerId": "skyroute",
+            "operationType": "create_booking",
+            "status": "FAILED",
+            "amountMinor": 950000
+          },
+          {
+            "providerId": "coaststay",
+            "operationType": "create_booking",
+            "status": "UNKNOWN",
+            "amountMinor": 1500000
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-layout-fits",
+      "ok": true,
+      "detail": {
+        "trip": 0,
+        "providers": 0,
+        "execution": 0,
+        "recovery": 0,
+        "itinerary": 0
+      }
+    },
+    {
+      "name": "no-critical-browser-errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": true
+}

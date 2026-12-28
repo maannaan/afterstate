@@ -1,0 +1,16 @@
+{
+  "dbPath": "/var/folders/n6/bj10x44s3vg2zvhtjjpqjx980000gp/T/afterstate-restart-aLirtq/restart.sqlite",
+  "created": {
+    "workflowId": "wf_2834fb81-ed07-4957-821e-c0e8e88a58d3",
+    "operationId": "op_e317b063-ac91-4188-92ab-1fa5677c3ee9"
+  },
+  "restored": {
+    "workflowStatus": 200,
+    "operationStatus": 200,
+    "workflowId": "wf_2834fb81-ed07-4957-821e-c0e8e88a58d3",
+    "operationId": "op_e317b063-ac91-4188-92ab-1fa5677c3ee9",
+    "idempotencyKey": "as_op_restart_v1",
+    "eventCount": 2
+  },
+  "passed": true
+}

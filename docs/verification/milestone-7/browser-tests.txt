@@ -1,0 +1,33 @@
+AFTERSTATE Milestone 7 browser fault verification
+PASS  FI-09-declined-consent-contacts-no-peer
+        0
+PASS  FI-15-private-context-stays-private
+        {"dummyKey":false,"privateMarker":false,"inMessages":false}
+PASS  unlisted-peer-is-refused
+        "Policy: evil.example is not in afterstate_console's allowed_peers; refusing to contact it."
+PASS  FI-14-unparseable-network-is-rejected
+        {"ran":false,"frames":0,"text":"Error from tool 'movego_transport': HOCON parse error at line 1:8: expected ':' or '=' after key 'this'"}
+PASS  FI-14-invalid-network-is-rejected
+        {"ran":false,"frames":0,"text":"Error from tool 'movego_transport': Network 'movego_transport' (127.0.0.1:8081) failed validation: Agent 'movego_assistant' references missing tool 'missing_age"}
+PASS  foreign-origin-gets-no-bridge-actions
+        []
+PASS  workflow-needs-its-access-token
+        403
+PASS  FI-09-console-decline-contacts-no-peer
+        0
+PASS  FI-14-console-refuses-foreign-bridge
+        "Action assets must belong to their publishing origin."
+PASS  FI-15-console-sends-no-private-context
+        {"bridgeMessages":24}
+PASS  FI-08-reload-mid-write-becomes-unknown
+        "MoveGo Transport: outcome unknown. The provider did not answer in time. It may still have completed the request."
+PASS  FI-08-unsaved-result-is-recovered-after-reload
+        {"operations":1,"evidence":1}
+PASS  late-result-is-reconciled
+        ["SUCCEEDED"]
+PASS  double-click-opens-at-most-one-window
+        1
+PASS  no-critical-browser-errors
+        []
+
+Result: PASS (15/15)

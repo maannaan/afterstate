@@ -1,0 +1,15 @@
+AFTERSTATE Milestone 8 SDK verification
+PASS  sdk-has-no-workspace-or-react-dependency
+        zod
+PASS  sdk-imports-independently
+        116 exports, decision CONFIRM
+PASS  sdk-types-resolve-for-a-consumer
+        typechecked
+PASS  sdk-source-is-free-of-demo-providers
+        clean
+PASS  provider-example-runs
+        Registered Example Print Shop at http://127.0.0.1:55534 | Order 1 after a lost response: UNKNOWN | Order 1 after reconciliation: SUCCEEDED (VERIFIED_RECEIPT) | Event log intact: true | Order 2: FAILED | Approved replacement: SUCCEEDED
+PASS  documentation-is-present
+        7 documents
+
+Result: PASS (6/6)

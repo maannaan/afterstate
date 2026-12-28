@@ -1,0 +1,586 @@
+{
+  "mode": "scripted-browser",
+  "liveModel": false,
+  "note": "No live model API key was available. Browser turns used the official runtime with LlmClient.chat replaced by a scripted stand-in. Consent cards, confirmation dialogs and provider windows were the real page UI.",
+  "checks": [
+    {
+      "name": "console-origin",
+      "ok": true,
+      "detail": "http://localhost:8080"
+    },
+    {
+      "name": "console-discovers-three-providers",
+      "ok": true,
+      "detail": {
+        "peers": [
+          "http://127.0.0.1:8081",
+          "http://127.0.0.1:8082",
+          "http://127.0.0.1:8083"
+        ],
+        "tools": [
+          "website_get_console_state",
+          "http://127.0.0.1:8081/movego_transport",
+          "http://127.0.0.1:8082/skyroute_flights",
+          "http://127.0.0.1:8083/coaststay_hotels"
+        ]
+      }
+    },
+    {
+      "name": "console-does-not-own-provider-bookings",
+      "ok": true,
+      "detail": {
+        "skyroute": null,
+        "coaststay": null,
+        "movego": null
+      }
+    },
+    {
+      "name": "console-loads-skyroute-files-cross-origin",
+      "ok": true,
+      "detail": {
+        "manifestStatus": 200,
+        "networkStatus": 200,
+        "brand": "SkyRoute Flights Assistant",
+        "network": "skyroute_flights",
+        "front": "skyroute_assistant"
+      }
+    },
+    {
+      "name": "skyroute-cors-public-files",
+      "ok": true,
+      "detail": {
+        "corsManifest": {
+          "status": 200,
+          "cors": "*"
+        },
+        "corsNetwork": {
+          "status": 200,
+          "cors": "*"
+        }
+      }
+    },
+    {
+      "name": "skyroute-origin",
+      "ok": true,
+      "detail": "http://127.0.0.1:8082"
+    },
+    {
+      "name": "skyroute-page-quote",
+      "ok": true,
+      "detail": "Quote: ₹9500 for Udaipur to Goa."
+    },
+    {
+      "name": "skyroute-page-booking-and-idempotency",
+      "ok": true,
+      "detail": {
+        "firstBookText": "Simulated booking SR-102 is CONFIRMED.",
+        "duplicateText": "Simulated booking SR-102 is CONFIRMED.",
+        "booking": {
+          "providerOperationId": "SR-102",
+          "idempotencyKey": "as_op_sky_page_v1",
+          "requestHash": "FL-102|2027-01-20|2",
+          "serviceId": "FL-102",
+          "travelDate": "2027-01-20",
+          "passengerCount": 2,
+          "amountMinor": 950000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Traveller",
+          "createdAt": "2026-12-28T06:27:16.833Z"
+        }
+      }
+    },
+    {
+      "name": "skyroute-page-conflict-rejected",
+      "ok": true,
+      "detail": {
+        "conflictText": "This idempotency key was already used with a different request.",
+        "booking": {
+          "providerOperationId": "SR-102",
+          "idempotencyKey": "as_op_sky_page_v1",
+          "requestHash": "FL-102|2027-01-20|2",
+          "serviceId": "FL-102",
+          "travelDate": "2027-01-20",
+          "passengerCount": 2,
+          "amountMinor": 950000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Traveller",
+          "createdAt": "2026-12-28T06:27:16.833Z"
+        }
+      }
+    },
+    {
+      "name": "skyroute-page-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "confirmDialog": "Create this simulated booking?\n\nSkyRoute will record a simulated flight on this origin. No payment is taken and no real ticket is issued.\n\nService\nUdaipur to Goa\nDate\n2027-01-20\nPassengers\n2\nTotal\n₹9500\nName\nVerify Traveller\nTechnical details\nCreate simulated bookingDon't book",
+        "bookings": 0,
+        "turn": "{\"action\":\"http://127.0.0.1:8082/skyroute_flights#create_booking\",\"status\":\"cancelled\",\"message\":\"Customer declined; nothing was submitted.\"}"
+      }
+    },
+    {
+      "name": "skyroute-consent-identifies-provider",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact SkyRoute Flights on your behalf?",
+        "origin": "127.0.0.1:8082 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "skyroute-decline-prevents-peer-contact",
+      "ok": true,
+      "detail": {
+        "beforeDecline": 0,
+        "afterDecline": [],
+        "turn": "The user declined to contact 127.0.0.1:8082. Proceed without it and note that to the user."
+      }
+    },
+    {
+      "name": "skyroute-allow-consent-card",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact SkyRoute Flights on your behalf?",
+        "origin": "127.0.0.1:8082 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "skyroute-peer-quote-executed",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8082",
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8082/skyroute_flights#quote_service\\\",\\\"requestId\\\":\\\"f5574ca2-f014-4396-9c0b-0fef1fdeea9b:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"simulated\\\":true,\\\"serviceId\\\":\\\"FL-102\\\",\\\"serviceName\\\":\\\"Udaipur to Goa\\\",\\\"travelDate\\\":\\\"2027-01-20\\\",\\\"passengerCount\\\":2,\\\"amountMinor\\\":950000,\\\"currency\\\":\\\"INR\\\",\\\"originCity\\\":\\\"Udaipur\\\",\\\"destinationCity\\\":\\\"Goa\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8082\",\"network\":\"skyroute_flights\",\"agent\":\"skyroute_assistant\",\"invocation\":\"cruse-3\"}}"
+      }
+    },
+    {
+      "name": "skyroute-read-runs-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8082",
+        "bridgeRequests": [
+          "http://127.0.0.1:8082/bridge/action-bridge.html",
+          "http://127.0.0.1:8082/bridge/action-bridge.html"
+        ]
+      }
+    },
+    {
+      "name": "skyroute-no-key-or-private-context-leaked",
+      "ok": true,
+      "detail": {
+        "dummyKey": false,
+        "privateMarker": false
+      }
+    },
+    {
+      "name": "skyroute-partner-write-opens-provider-window",
+      "ok": true,
+      "detail": {
+        "popupOrigin": "http://127.0.0.1:8082"
+      }
+    },
+    {
+      "name": "skyroute-partner-booking-persists-on-provider",
+      "ok": true,
+      "detail": {
+        "bookings": [
+          {
+            "id": "SR-102",
+            "key": "as_op_skyroute_peer_book_v1",
+            "status": "CONFIRMED"
+          }
+        ],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8082/skyroute_flights#book_flight\\\",\\\"requestId\\\":\\\"39f95f48-044a-4b48-8603-10931e150486:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"providerOperationId\\\":\\\"SR-102\\\",\\\"status\\\":\\\"CONFIRMED\\\",\\\"amountMinor\\\":950000,\\\"currency\\\":\\\"INR\\\",\\\"note\\\":\\\"Done. The visitor confirmed on SkyRoute. The chat gets the reference, not the traveller name.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8082\",\"network\":\"skyroute_flights\",\"agent\":\"skyroute_assistant\",\"invocation\":\"cruse-5\"}}"
+      }
+    },
+    {
+      "name": "skyroute-partner-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "bookings": [],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8082/skyroute_flights#book_flight\\\",\\\"requestId\\\":\\\"809ba18a-29de-4af8-bba6-e7b87458a695:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":false,\\\"reason\\\":\\\"The visitor cancelled in SkyRoute's window. Nothing was booked.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8082\",\"network\":\"skyroute_flights\",\"agent\":\"skyroute_assistant\",\"invocation\":\"cruse-7\"}}"
+      }
+    },
+    {
+      "name": "console-loads-coaststay-files-cross-origin",
+      "ok": true,
+      "detail": {
+        "manifestStatus": 200,
+        "networkStatus": 200,
+        "brand": "CoastStay Hotels Assistant",
+        "network": "coaststay_hotels",
+        "front": "coaststay_assistant"
+      }
+    },
+    {
+      "name": "coaststay-cors-public-files",
+      "ok": true,
+      "detail": {
+        "corsManifest": {
+          "status": 200,
+          "cors": "*"
+        },
+        "corsNetwork": {
+          "status": 200,
+          "cors": "*"
+        }
+      }
+    },
+    {
+      "name": "coaststay-origin",
+      "ok": true,
+      "detail": "http://127.0.0.1:8083"
+    },
+    {
+      "name": "coaststay-page-quote",
+      "ok": true,
+      "detail": "Quote: ₹15000 for Goa beach stay."
+    },
+    {
+      "name": "coaststay-page-booking-and-idempotency",
+      "ok": true,
+      "detail": {
+        "firstBookText": "Simulated booking CS-205 is CONFIRMED.",
+        "duplicateText": "Simulated booking CS-205 is CONFIRMED.",
+        "booking": {
+          "providerOperationId": "CS-205",
+          "idempotencyKey": "as_op_coast_page_v1",
+          "requestHash": "HT-205|2027-01-20|3|2",
+          "serviceId": "HT-205",
+          "checkInDate": "2027-01-20",
+          "nights": 3,
+          "guestCount": 2,
+          "amountMinor": 1500000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Guest",
+          "createdAt": "2026-12-28T06:27:20.007Z"
+        }
+      }
+    },
+    {
+      "name": "coaststay-page-conflict-rejected",
+      "ok": true,
+      "detail": {
+        "conflictText": "This idempotency key was already used with a different request.",
+        "booking": {
+          "providerOperationId": "CS-205",
+          "idempotencyKey": "as_op_coast_page_v1",
+          "requestHash": "HT-205|2027-01-20|3|2",
+          "serviceId": "HT-205",
+          "checkInDate": "2027-01-20",
+          "nights": 3,
+          "guestCount": 2,
+          "amountMinor": 1500000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Guest",
+          "createdAt": "2026-12-28T06:27:20.007Z"
+        }
+      }
+    },
+    {
+      "name": "coaststay-page-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "confirmDialog": "Create this simulated booking?\n\nCoastStay will record a simulated stay on this origin. No payment is taken and no real room is reserved.\n\nService\nGoa beach stay\nDate\n2027-01-20\nNights\n3\nGuests\n2\nTotal\n₹15000\nName\nVerify Traveller\nTechnical details\nCreate simulated bookingDon't book",
+        "bookings": 0,
+        "turn": "{\"action\":\"http://127.0.0.1:8083/coaststay_hotels#create_booking\",\"status\":\"cancelled\",\"message\":\"Customer declined; nothing was submitted.\"}"
+      }
+    },
+    {
+      "name": "coaststay-consent-identifies-provider",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact CoastStay Hotels on your behalf?",
+        "origin": "127.0.0.1:8083 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "coaststay-decline-prevents-peer-contact",
+      "ok": true,
+      "detail": {
+        "beforeDecline": 0,
+        "afterDecline": [],
+        "turn": "The user declined to contact 127.0.0.1:8083. Proceed without it and note that to the user."
+      }
+    },
+    {
+      "name": "coaststay-allow-consent-card",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact CoastStay Hotels on your behalf?",
+        "origin": "127.0.0.1:8083 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "coaststay-peer-quote-executed",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8083",
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8083/coaststay_hotels#quote_service\\\",\\\"requestId\\\":\\\"f5fb7ce1-73a1-49a5-a86b-1a1a894bef66:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"simulated\\\":true,\\\"serviceId\\\":\\\"HT-205\\\",\\\"serviceName\\\":\\\"Goa beach stay\\\",\\\"destination\\\":\\\"Goa\\\",\\\"checkInDate\\\":\\\"2027-01-20\\\",\\\"nights\\\":3,\\\"guestCount\\\":2,\\\"amountMinor\\\":1500000,\\\"currency\\\":\\\"INR\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8083\",\"network\":\"coaststay_hotels\",\"agent\":\"coaststay_assistant\",\"invocation\":\"cruse-3\"}}"
+      }
+    },
+    {
+      "name": "coaststay-read-runs-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8083",
+        "bridgeRequests": [
+          "http://127.0.0.1:8083/bridge/action-bridge.html",
+          "http://127.0.0.1:8083/bridge/action-bridge.html"
+        ]
+      }
+    },
+    {
+      "name": "coaststay-no-key-or-private-context-leaked",
+      "ok": true,
+      "detail": {
+        "dummyKey": false,
+        "privateMarker": false
+      }
+    },
+    {
+      "name": "coaststay-partner-write-opens-provider-window",
+      "ok": true,
+      "detail": {
+        "popupOrigin": "http://127.0.0.1:8083"
+      }
+    },
+    {
+      "name": "coaststay-partner-booking-persists-on-provider",
+      "ok": true,
+      "detail": {
+        "bookings": [
+          {
+            "id": "CS-205",
+            "key": "as_op_coaststay_peer_book_v1",
+            "status": "CONFIRMED"
+          }
+        ],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8083/coaststay_hotels#book_stay\\\",\\\"requestId\\\":\\\"4131b27f-ac7b-4a86-b040-46dcb47ff473:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"providerOperationId\\\":\\\"CS-205\\\",\\\"status\\\":\\\"CONFIRMED\\\",\\\"amountMinor\\\":1500000,\\\"currency\\\":\\\"INR\\\",\\\"note\\\":\\\"Done. The visitor confirmed on CoastStay. The chat gets the reference, not the guest name.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8083\",\"network\":\"coaststay_hotels\",\"agent\":\"coaststay_assistant\",\"invocation\":\"cruse-5\"}}"
+      }
+    },
+    {
+      "name": "coaststay-partner-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "bookings": [],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8083/coaststay_hotels#book_stay\\\",\\\"requestId\\\":\\\"df417da4-6d0d-40df-9e60-cbfbc6ae9d13:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":false,\\\"reason\\\":\\\"The visitor cancelled in CoastStay's window. Nothing was booked.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8083\",\"network\":\"coaststay_hotels\",\"agent\":\"coaststay_assistant\",\"invocation\":\"cruse-7\"}}"
+      }
+    },
+    {
+      "name": "console-loads-movego-files-cross-origin",
+      "ok": true,
+      "detail": {
+        "manifestStatus": 200,
+        "networkStatus": 200,
+        "brand": "MoveGo Transport Assistant",
+        "network": "movego_transport",
+        "front": "movego_assistant"
+      }
+    },
+    {
+      "name": "movego-cors-public-files",
+      "ok": true,
+      "detail": {
+        "corsManifest": {
+          "status": 200,
+          "cors": "*"
+        },
+        "corsNetwork": {
+          "status": 200,
+          "cors": "*"
+        }
+      }
+    },
+    {
+      "name": "movego-origin",
+      "ok": true,
+      "detail": "http://127.0.0.1:8081"
+    },
+    {
+      "name": "movego-page-quote",
+      "ok": true,
+      "detail": "Quote: ₹1200 for Airport sedan transfer."
+    },
+    {
+      "name": "movego-page-booking-and-idempotency",
+      "ok": true,
+      "detail": {
+        "firstBookText": "Simulated booking MG-309 is CONFIRMED.",
+        "duplicateText": "Simulated booking MG-309 is CONFIRMED.",
+        "booking": {
+          "providerOperationId": "MG-309",
+          "idempotencyKey": "as_op_move_page_v1",
+          "requestHash": "TR-309|2027-01-20|2",
+          "serviceId": "TR-309",
+          "pickupDate": "2027-01-20",
+          "passengerCount": 2,
+          "amountMinor": 120000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Traveller",
+          "createdAt": "2026-12-28T06:27:22.807Z"
+        }
+      }
+    },
+    {
+      "name": "movego-page-conflict-rejected",
+      "ok": true,
+      "detail": {
+        "conflictText": "This idempotency key was already used with a different request.",
+        "booking": {
+          "providerOperationId": "MG-309",
+          "idempotencyKey": "as_op_move_page_v1",
+          "requestHash": "TR-309|2027-01-20|2",
+          "serviceId": "TR-309",
+          "pickupDate": "2027-01-20",
+          "passengerCount": 2,
+          "amountMinor": 120000,
+          "currency": "INR",
+          "status": "CONFIRMED",
+          "travellerName": "Verify Traveller",
+          "createdAt": "2026-12-28T06:27:22.807Z"
+        }
+      }
+    },
+    {
+      "name": "movego-page-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "confirmDialog": "Create this simulated booking?\n\nMoveGo will record a simulated transfer on this origin. No payment is taken and no real car is dispatched.\n\nService\nAirport sedan transfer\nDate\n2027-01-20\nPassengers\n2\nTotal\n₹1200\nName\nVerify Traveller\nTechnical details\nCreate simulated bookingDon't book",
+        "bookings": 0,
+        "turn": "{\"action\":\"http://127.0.0.1:8081/movego_transport#create_booking\",\"status\":\"cancelled\",\"message\":\"Customer declined; nothing was submitted.\"}"
+      }
+    },
+    {
+      "name": "movego-consent-identifies-provider",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact MoveGo Transport on your behalf?",
+        "origin": "127.0.0.1:8081 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "movego-decline-prevents-peer-contact",
+      "ok": true,
+      "detail": {
+        "beforeDecline": 0,
+        "afterDecline": [],
+        "turn": "The user declined to contact 127.0.0.1:8081. Proceed without it and note that to the user."
+      }
+    },
+    {
+      "name": "movego-allow-consent-card",
+      "ok": true,
+      "detail": {
+        "title": "🔗 Contact MoveGo Transport on your behalf?",
+        "origin": "127.0.0.1:8081 · est. ~162 tokens",
+        "request": "“Quote the demo service.”"
+      }
+    },
+    {
+      "name": "movego-peer-quote-executed",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8081",
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#quote_service\\\",\\\"requestId\\\":\\\"aa667d4d-ea2a-4373-97dd-0e0a8b5f1ea1:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"simulated\\\":true,\\\"serviceId\\\":\\\"TR-309\\\",\\\"serviceName\\\":\\\"Airport sedan transfer\\\",\\\"pickupDate\\\":\\\"2027-01-20\\\",\\\"passengerCount\\\":2,\\\"amountMinor\\\":120000,\\\"currency\\\":\\\"INR\\\",\\\"pickupLocation\\\":\\\"Goa Airport\\\",\\\"dropLocation\\\":\\\"Calangute\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-3\"}}"
+      }
+    },
+    {
+      "name": "movego-read-runs-on-provider-origin",
+      "ok": true,
+      "detail": {
+        "quoteOrigin": "127.0.0.1:8081",
+        "bridgeRequests": [
+          "http://127.0.0.1:8081/bridge/action-bridge.html",
+          "http://127.0.0.1:8081/bridge/action-bridge.html"
+        ]
+      }
+    },
+    {
+      "name": "movego-no-key-or-private-context-leaked",
+      "ok": true,
+      "detail": {
+        "dummyKey": false,
+        "privateMarker": false
+      }
+    },
+    {
+      "name": "movego-partner-write-opens-provider-window",
+      "ok": true,
+      "detail": {
+        "popupOrigin": "http://127.0.0.1:8081"
+      }
+    },
+    {
+      "name": "movego-partner-booking-persists-on-provider",
+      "ok": true,
+      "detail": {
+        "bookings": [
+          {
+            "id": "MG-309",
+            "key": "as_op_movego_peer_book_v1",
+            "status": "CONFIRMED"
+          }
+        ],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#book_transfer\\\",\\\"requestId\\\":\\\"6787638b-fdc5-465a-abd8-1637017e7180:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":true,\\\"providerOperationId\\\":\\\"MG-309\\\",\\\"status\\\":\\\"CONFIRMED\\\",\\\"amountMinor\\\":120000,\\\"currency\\\":\\\"INR\\\",\\\"note\\\":\\\"Done. The visitor confirmed on MoveGo. The chat gets the reference, not the traveller name.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-5\"}}"
+      }
+    },
+    {
+      "name": "movego-partner-confirmation-decline",
+      "ok": true,
+      "detail": {
+        "bookings": [],
+        "turn": "{\"cruse\":1,\"text\":\"{\\\"action\\\":\\\"http://127.0.0.1:8081/movego_transport#book_transfer\\\",\\\"requestId\\\":\\\"5ce095a2-0a56-4e09-af3b-30e69d9bf8ed:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"ok\\\":false,\\\"reason\\\":\\\"The visitor cancelled in MoveGo's window. Nothing was booked.\\\"}}\",\"presentation\":null,\"source\":{\"origin\":\"127.0.0.1:8081\",\"network\":\"movego_transport\",\"agent\":\"movego_assistant\",\"invocation\":\"cruse-7\"}}"
+      }
+    },
+    {
+      "name": "origins-are-independent",
+      "ok": true,
+      "detail": [
+        "http://localhost:8080",
+        "http://127.0.0.1:8082",
+        "http://127.0.0.1:8083",
+        "http://127.0.0.1:8081"
+      ]
+    },
+    {
+      "name": "api-registers-three-providers",
+      "ok": true,
+      "detail": [
+        {
+          "id": "movego",
+          "origin": "http://127.0.0.1:8081",
+          "networkUrl": "http://127.0.0.1:8081/movego_transport"
+        },
+        {
+          "id": "skyroute",
+          "origin": "http://127.0.0.1:8082",
+          "networkUrl": "http://127.0.0.1:8082/skyroute_flights"
+        },
+        {
+          "id": "coaststay",
+          "origin": "http://127.0.0.1:8083",
+          "networkUrl": "http://127.0.0.1:8083/coaststay_hotels"
+        }
+      ]
+    },
+    {
+      "name": "no-critical-browser-errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": true,
+  "summary": {
+    "passed": 54,
+    "failed": 0,
+    "total": 54
+  }
+}

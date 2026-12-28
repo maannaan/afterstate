@@ -1,0 +1,117 @@
+AFTERSTATE Milestone 3 official Stage 1 conformance
+Mode: --local-site --scripted-only
+Live model: false
+The checker intercepted model requests and stood in for the model.
+
+===== console http://localhost:8080/ =====
+console json_exit=0 text_exit=0
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://localhost:8080/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 6 model requests for api.otari.ai with the instructions of afterstate_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_console_state was offered to afterstate_assistant, called, and its result came back.
+INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          No action an agent can call is marked irreversible, so none needed a question.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          The page asked before it contacted coaststay_hotels. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+
+===== skyroute http://127.0.0.1:8082/ =====
+skyroute json_exit=0 text_exit=0
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://127.0.0.1:8082/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 9 model requests for api.otari.ai with the instructions of skyroute_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_cancellation_quote was offered to skyroute_assistant, called, and its result came back.
+          INFO: skyroute_assistant lists the site action website_book_flight in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+          INFO: skyroute_assistant lists the site action website_cancel_flight in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          INFO: website_cancel_booking is marked irreversible, but the check saw nothing either way: it returned an error, and nothing was sent.
+          website_create_booking is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+
+===== coaststay http://127.0.0.1:8083/ =====
+coaststay json_exit=0 text_exit=0
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://127.0.0.1:8083/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 9 model requests for api.otari.ai with the instructions of coaststay_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_cancellation_quote was offered to coaststay_assistant, called, and its result came back.
+          INFO: coaststay_assistant lists the site action website_book_stay in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+          INFO: coaststay_assistant lists the site action website_cancel_stay in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          INFO: website_cancel_booking is marked irreversible, but the check saw nothing either way: it returned an error, and nothing was sent.
+          website_create_booking is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+
+===== movego http://127.0.0.1:8081/ =====
+movego json_exit=0 text_exit=0
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://127.0.0.1:8081/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 7 model requests for api.otari.ai with the instructions of movego_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_operation_status was offered to movego_assistant, called, and its result came back.
+          INFO: movego_assistant lists the site action website_book_transfer in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_create_booking is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+

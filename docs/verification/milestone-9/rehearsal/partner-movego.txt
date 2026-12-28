@@ -1,0 +1,29 @@
+Partner network: http://127.0.0.1:7081/movego_transport
+Caller origin: http://localhost:7080
+Read: http://127.0.0.1:7081/agent-manifest.json (200)
+Read: http://127.0.0.1:7081/movego_transport.network.json (200)
+Read: http://127.0.0.1:7081/links.json (200)
+Read: http://127.0.0.1:7081/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:7081/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:7081/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:7081/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:7081/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the MoveGo Transport website. You help visitors with simulated airport transfers, quotes and simulated bookings. Say clearly that this provider is simulated."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - movego_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_provider_state, if the partner's bridge shares it with this site
+      website action quote_service, if the partner's bridge shares it with this site
+      website action get_operation_status, if the partner's bridge shares it with this site
+      website action create_booking, if the partner's bridge shares it with this site
+      website action book_transfer, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:7081"
+  tools of the calling agent: "http://127.0.0.1:7081/movego_transport"
+  link_labels in the .hocon: "http://127.0.0.1:7081/movego_transport": "MoveGo Transport Assistant" (suggested; write your own)
+  Tool name the model sees: movego_transport
+
+OK: http://127.0.0.1:7081/movego_transport can be called from http://localhost:7080.

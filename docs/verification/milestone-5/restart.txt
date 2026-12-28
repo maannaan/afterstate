@@ -1,0 +1,16 @@
+{
+  "dbPath": "/var/folders/n6/bj10x44s3vg2zvhtjjpqjx980000gp/T/afterstate-restart-TD2BgC/restart.sqlite",
+  "created": {
+    "workflowId": "wf_24587666-1cbc-49df-990c-1f763ae97c17",
+    "operationId": "op_b43d4c26-4333-4b6c-ab73-7d1b8574a1b3"
+  },
+  "restored": {
+    "workflowStatus": 200,
+    "operationStatus": 200,
+    "workflowId": "wf_24587666-1cbc-49df-990c-1f763ae97c17",
+    "operationId": "op_b43d4c26-4333-4b6c-ab73-7d1b8574a1b3",
+    "idempotencyKey": "as_op_restart_v1",
+    "eventCount": 2
+  },
+  "passed": true
+}
