@@ -1,0 +1,4 @@
+# For a single VM. Set the four host names and point their DNS at the VM.
+{$CONSOLE_HOST}, {$MOVEGO_HOST}, {$SKYROUTE_HOST}, {$COASTSTAY_HOST} {
+	reverse_proxy 127.0.0.1:8080
+}

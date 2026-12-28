@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/data
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/*.private.json
+.env
+.env.*
+.git
+.github
+docs
+deploy/out
+packages/sdk/src/vendor
+.DS_Store

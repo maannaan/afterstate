@@ -1,0 +1,134 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A deployment on main is never cancelled halfway.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Check committed networks
+        run: pnpm check:networks
+      - name: Check the official runtime is unchanged
+        run: |
+          for dir in apps/afterstate-console/public/runtime apps/providers/*/runtime; do
+            diff -rq vendor/agentify-website/runtime "$dir"
+          done
+      - name: Build
+        run: pnpm build
+      - name: Test
+        run: pnpm test
+      - name: Check the packaged SDK and provider example
+        run: AFTERSTATE_REPORT_DIR="$RUNNER_TEMP/reports/sdk" pnpm verify:milestone-8
+      - name: Check deployment scripts
+        run: |
+          bash -n deploy/deploy.sh
+          bash -n deploy/setup-vm.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: sdk-report
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 14
+
+  rehearse:
+    name: Rehearse deployment and conformance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build
+        run: pnpm build
+      - name: Run the production server locally
+        run: |
+          node scripts/rehearse-deployment.mjs > "$RUNNER_TEMP/rehearsal.log" 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            curl -fs http://127.0.0.1:7080/healthz > /dev/null && break
+            kill -0 $pid 2>/dev/null || { cat "$RUNNER_TEMP/rehearsal.log"; exit 1; }
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:7080/healthz > /dev/null
+          AFTERSTATE_REPORT_DIR="$RUNNER_TEMP/reports" node scripts/verify-milestone-9.mjs --rehearsal
+      - name: Show server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/rehearsal.log" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rehearsal-reports
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 14
+
+  deploy:
+    name: Deploy to production
+    needs: [test, rehearse]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Deploy
+        env:
+          SSH_KEY: ${{ secrets.AFTERSTATE_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.AFTERSTATE_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Set the AFTERSTATE_SSH_KEY and AFTERSTATE_KNOWN_HOSTS secrets."
+            exit 1
+          fi
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+          umask 022
+          AFTERSTATE_KNOWN_HOSTS="$dir/known_hosts" deploy/deploy.sh "$dir/key"
+      - name: Verify the live sites
+        env:
+          CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
+        run: |
+          set -a; . deploy/production.env; set +a
+          [ -n "$CONFORMANCE_OTARI_API_KEY" ] || unset CONFORMANCE_OTARI_API_KEY
+          for i in $(seq 1 30); do
+            curl -fs "$AFTERSTATE_CONSOLE_ORIGIN/healthz" > /dev/null && break
+            sleep 2
+          done
+          AFTERSTATE_REPORT_DIR="$RUNNER_TEMP/reports" node scripts/verify-milestone-9.mjs --skip-browser
+          echo "Live demo: $AFTERSTATE_CONSOLE_ORIGIN/" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: production-reports
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 30

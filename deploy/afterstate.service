@@ -1,0 +1,22 @@
+[Unit]
+Description=AFTERSTATE
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=afterstate
+WorkingDirectory=/opt/afterstate
+EnvironmentFile=/etc/afterstate.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=8080 AFTERSTATE_DATA_DIR=/var/lib/afterstate AFTERSTATE_TRUST_PROXY=1
+ExecStart=/usr/bin/node deploy/server.mjs
+Restart=always
+RestartSec=3
+StateDirectory=afterstate
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
