@@ -1,0 +1,15 @@
+{
+  "name": "@afterstate/provider-signers",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Provider-owned server-side receipt signers for the simulated SkyRoute, CoastStay and MoveGo providers.",
+  "scripts": {
+    "start": "node src/cli.mjs start-all",
+    "rotate": "node src/cli.mjs rotate",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@afterstate/evidence": "workspace:*"
+  }
+}

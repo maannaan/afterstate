@@ -1,0 +1,70 @@
+{
+  "brand": "MoveGo Transport Assistant",
+  "networks": [
+    {
+      "name": "movego_transport",
+      "front_man": "movego_assistant",
+      "hocon": "./movego_transport.network.json",
+      "description": "Ask about simulated airport transfers, get a quote, and create a simulated booking.",
+      "tags": ["agentified-website", "simulated-provider"],
+      "sample_queries": [
+        "Which airport transfers do you offer, and what do they cost?",
+        "Quote TR-309 for 2 passengers on 2027-01-20.",
+        "Book TR-309 for 2 passengers on 2027-01-20.",
+        "Can you take a real payment or dispatch a real car?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "MoveGo does not call other sites in Milestone 1."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "movego_transport",
+    "front_man": "movego_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#9a3412" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "movego_transport",
+        "front_man": "movego_assistant",
+        "aliases": ["movego_transport", "movego_assistant"],
+        "url": "movego_transport"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_provider_state",
+      "quote_service",
+      "get_operation_status",
+      "create_booking",
+      "book_transfer"
+    ]
+  }
+}

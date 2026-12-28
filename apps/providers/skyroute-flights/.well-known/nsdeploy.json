@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "skyroute_flights",
+      "front_man": "skyroute_assistant",
+      "aliases": [
+        "skyroute_flights",
+        "skyroute_assistant"
+      ],
+      "url": "skyroute_flights"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

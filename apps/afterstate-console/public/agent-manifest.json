@@ -1,0 +1,69 @@
+{
+  "brand": "AFTERSTATE Console",
+  "networks": [
+    {
+      "name": "afterstate_console",
+      "front_man": "afterstate_assistant",
+      "hocon": "./afterstate_console.network.json",
+      "description": "Plan a simulated Goa trip and ask SkyRoute Flights, CoastStay Hotels and MoveGo Transport after you approve contact.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What can this console do?",
+        "Ask SkyRoute Flights which flights it offers.",
+        "Ask CoastStay Hotels which stays it offers.",
+        "Ask MoveGo Transport which airport transfers it offers.",
+        "Can you book a real flight or take a payment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only SkyRoute, CoastStay and MoveGo after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "afterstate_console",
+    "front_man": "afterstate_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1d4ed8" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "afterstate_console",
+        "front_man": "afterstate_assistant",
+        "aliases": ["afterstate_console", "afterstate_assistant"],
+        "url": "afterstate_console"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_console_state"]
+  }
+}

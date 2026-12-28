@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "coaststay_hotels",
+      "front_man": "coaststay_assistant",
+      "aliases": [
+        "coaststay_hotels",
+        "coaststay_assistant"
+      ],
+      "url": "coaststay_hotels"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

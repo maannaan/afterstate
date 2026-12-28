@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "afterstate_console",
+      "front_man": "afterstate_assistant",
+      "aliases": [
+        "afterstate_console",
+        "afterstate_assistant"
+      ],
+      "url": "afterstate_console"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

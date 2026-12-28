@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "afterstate_console"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

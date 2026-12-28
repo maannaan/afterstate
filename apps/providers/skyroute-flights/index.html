@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SkyRoute Flights is a simulated flight provider for the AFTERSTATE hackathon demo.">
+    <title>SkyRoute Flights · Simulated provider</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Simulated provider · not a real airline</p>
+      <h1>SkyRoute Flights</h1>
+      <p>Flights for the AFTERSTATE demo. Bookings stay on this origin. No payment is taken.</p>
+    </header>
+    <main>
+      <section aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Simulated services</h2>
+        <ul id="service-list"></ul>
+      </section>
+      <section aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Quote a flight</h2>
+        <form id="quote-form">
+          <label>Service
+            <select name="serviceId">
+              <option value="FL-102">FL-102 Udaipur to Goa</option>
+              <option value="FL-218">FL-218 Goa to Udaipur</option>
+            </select>
+          </label>
+          <label>Travel date <input name="travelDate" type="date" value="2027-01-20" required></label>
+          <label>Passengers <input name="passengerCount" type="number" min="1" max="8" value="2" required></label>
+          <button type="submit">Get quote</button>
+        </form>
+        <p id="quote-result" role="status"></p>
+      </section>
+      <section aria-labelledby="book-heading">
+        <h2 id="book-heading">Create a simulated booking</h2>
+        <form id="booking-form">
+          <label>Service
+            <select name="serviceId">
+              <option value="FL-102">FL-102 Udaipur to Goa</option>
+              <option value="FL-218">FL-218 Goa to Udaipur</option>
+            </select>
+          </label>
+          <label>Travel date <input name="travelDate" type="date" value="2027-01-20" required></label>
+          <label>Passengers <input name="passengerCount" type="number" min="1" max="8" value="2" required></label>
+          <label>Idempotency key <input name="idempotencyKey" value="as_op_page_v1" required></label>
+          <label>Traveller name <input name="travellerName" maxlength="80" required></label>
+          <button type="submit">Book simulated flight</button>
+        </form>
+        <p id="booking-result" role="status"></p>
+        <p id="booking-status" role="status">No simulated bookings yet.</p>
+      </section>
+      <section aria-labelledby="cancel-heading">
+        <h2 id="cancel-heading">Cancel a simulated booking</h2>
+        <form id="cancel-form">
+          <label>Booking reference <input name="providerOperationId" value="SR-102" required></label>
+          <label>Idempotency key <input name="idempotencyKey" value="as_op_cancel_v1" required></label>
+          <button type="submit">Cancel simulated booking</button>
+        </form>
+        <p id="cancel-result" role="status"></p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask SkyRoute Flights</h2>
+        <p>Ask about simulated flights, get a quote, create a simulated booking, or cancel a simulated booking on this site.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "brand": "CoastStay Hotels Assistant",
+  "networks": [
+    {
+      "name": "coaststay_hotels",
+      "front_man": "coaststay_assistant",
+      "hocon": "./coaststay_hotels.network.json",
+      "description": "Ask about simulated hotel stays, get a quote, create a simulated booking, and cancel a simulated booking.",
+      "tags": ["agentified-website", "simulated-provider"],
+      "sample_queries": [
+        "Which hotel stays do you offer, and what do they cost?",
+        "Quote HT-205 for 2 guests checking in on 2027-01-20.",
+        "Book HT-205 for 2 guests checking in on 2027-01-20.",
+        "Can you take a real payment or reserve a real room?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "CoastStay does not call other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "coaststay_hotels",
+    "front_man": "coaststay_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f766e" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "coaststay_hotels",
+        "front_man": "coaststay_assistant",
+        "aliases": ["coaststay_hotels", "coaststay_assistant"],
+        "url": "coaststay_hotels"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_provider_state",
+      "quote_service",
+      "get_operation_status",
+      "get_cancellation_quote",
+      "create_booking",
+      "cancel_booking",
+      "book_stay",
+      "cancel_stay"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "movego_transport",
+      "front_man": "movego_assistant",
+      "aliases": [
+        "movego_transport",
+        "movego_assistant"
+      ],
+      "url": "movego_transport"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
